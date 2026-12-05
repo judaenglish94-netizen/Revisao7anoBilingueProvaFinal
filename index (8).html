@@ -1,0 +1,2658 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aula & Simulados Bilíngues - Teacher Judá Matheus</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fredoka:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --space-dark: #050b14;
+      --space-blue: #0b192e;
+      --accent-blue: #0284c7;
+      --card-bg: rgba(13, 27, 42, 0.92);
+      --card-border: rgba(255, 255, 255, 0.85);
+      --text-main: #f8f9fa;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Nunito', sans-serif;
+    }
+
+    body {
+      background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+      min-height: 100vh;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background:
+        radial-gradient(2px 2px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 40px 70px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 90px 40px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 160px 120px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 230px 190px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 300px 80px, #ffffff, rgba(0,0,0,0));
+      background-repeat: repeat;
+      background-size: 350px 350px;
+      opacity: 0.5;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    .brand-header {
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 4px;
+      margin-bottom: 12px;
+      flex-shrink: 0;
+    }
+
+    .custom-logo {
+      max-width: 168px;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 6px 15px rgba(0,0,0,0.7));
+      transition: transform 0.3s ease;
+      -webkit-mask-image: radial-gradient(ellipse at center, black 48%, transparent 74%);
+      mask-image: radial-gradient(ellipse at center, black 48%, transparent 74%);
+    }
+
+    .custom-logo:hover {
+      transform: scale(1.03);
+    }
+
+    .space-container {
+      width: 100%;
+      max-width: 780px;
+      background: var(--card-bg);
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+      border: 3px solid var(--card-border);
+      position: relative;
+      z-index: 1;
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      height: 78vh;
+      min-height: 500px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 8px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.6);
+      border-radius: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #0284c7;
+      border-radius: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #38bdf8;
+    }
+    .custom-scrollbar {
+      scrollbar-width: thin;
+      scrollbar-color: #0284c7 rgba(15, 23, 42, 0.6);
+    }
+
+    .accordion-content {
+      transition: all 0.25s ease-in-out;
+    }
+
+    .drag-chip {
+      cursor: grab;
+      user-select: none;
+    }
+    .drag-chip:active {
+      cursor: grabbing;
+    }
+    .drop-slot {
+      min-height: 36px;
+      transition: all 0.2s ease;
+    }
+    .drop-slot.drag-over {
+      border-color: #38bdf8 !important;
+      background-color: rgba(2, 132, 199, 0.25) !important;
+    }
+
+    .exam-paragraph {
+      text-align: justify;
+      line-height: 1.65;
+    }
+  </style>
+</head>
+<body class="select-none">
+
+  <!-- Cabeçalho com Logo judalogo.png Centralizada -->
+  <header class="brand-header">
+    <img src="judalogo.png" alt="JM Logo" class="custom-logo" onerror="this.onerror=null; this.src='https://via.placeholder.com/160x160?text=JM+LOGO';">
+  </header>
+
+  <!-- Contentor Principal -->
+  <main class="space-container">
+
+    <!-- Barra Superior de Navegação -->
+    <div id="top-nav-bar" class="hidden bg-slate-900/90 border-b border-slate-700 p-2.5 sm:px-4 flex flex-wrap items-center justify-between gap-2 shrink-0">
+      <button onclick="goToMenu()" class="bg-slate-800 hover:bg-slate-700 text-white border border-white/80 font-bold py-1.5 px-3 rounded-full text-xs transition flex items-center gap-1 shadow shrink-0">
+        ← Menu Principal
+      </button>
+
+      <div id="question-nav-menu" class="flex items-center gap-1.5 overflow-x-auto py-0.5 custom-scrollbar">
+        <!-- Gerado Dinamicamente -->
+      </div>
+    </div>
+
+    <!-- Área de Conteúdo Interno -->
+    <div id="app-content" class="p-4 sm:p-6 overflow-y-auto custom-scrollbar flex-1 min-h-0">
+      <!-- Conteúdo dinâmico -->
+    </div>
+
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="text-center text-[11px] text-slate-400 mt-3 opacity-80 shrink-0 relative z-10">
+    <p>Material Interativo de Estudo & Avaliação Bilíngue • Teacher Judá Matheus</p>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. CONTEÚDO DOS BLOCOS DE ESTUDO (CORTINAS) + EXERCÍCIOS DE FIXAÇÃO
+    // =========================================================================
+    const studyBlocks = [
+      {
+        id: 'question-words',
+        badge: 'Bloco 01',
+        title: 'Question Words (Palavras Interrogativas)',
+        subtitle: 'Como entender o que cada pergunta pede antes de ler o texto',
+        summaryHtml: `
+          <div class="space-y-3 text-xs sm:text-sm text-slate-200 leading-relaxed">
+            <p>Para responder a qualquer questão em inglês, o passo mais importante é olhar a <strong>primeira palavra</strong> da pergunta. Ela mostra exatamente que tipo de informação você deve procurar:</p>
+            <ul class="space-y-2 bg-slate-950/70 p-3.5 rounded-xl border border-slate-700">
+              <li>• <strong>What...?</strong> (O quê? / Qual?) — Pede uma coisa, um fato ou uma ação. Ex.: <strong>What is your name?</strong> (Qual é o seu nome?)</li>
+              <li>• <strong>Who...?</strong> (Quem?) — Pede uma pessoa ou grupo de pessoas. Ex.: <strong>Who is the teacher?</strong> (Quem é o professor?)</li>
+              <li>• <strong>Where...?</strong> (Onde?) — Pede um lugar ou localização. Ex.: <strong>Where do you live?</strong> (Onde você mora?)</li>
+              <li>• <strong>When...?</strong> (Quando?) — Pede tempo, dia, mês, ano ou hora. Ex.: <strong>When is the test?</strong> (Quando é a prova?)</li>
+              <li>• <strong>Why...?</strong> (Por quê?) — Pede um motivo ou razão. A resposta quase sempre começa com <strong>because</strong> (porque). Ex.: <strong>Why are you sad?</strong> (Por que você está triste?)</li>
+              <li>• <strong>How...?</strong> (Como?) — Pede o jeito, modo ou estado de algo. Ex.: <strong>How do you go to school?</strong> (Como você vai para a escola?)</li>
+              <li>• <strong>How many...?</strong> (Quantos / Quantas?) — Pede uma quantidade contável (número). Ex.: <strong>How many books do you have?</strong> (Quantos livros você tem?)</li>
+              <li>• <strong>How much...?</strong> (Quanto / Quanta?) — Pede quantidade incontável ou preço. Ex.: <strong>How much water do you drink?</strong> (Quanta água você bebe?)</li>
+            </ul>
+          </div>
+        `,
+        questions: [
+          // 5 de Pergunta -> Resposta correta
+          {
+            prompt: "Read the question and choose the correct answer:\n\"Where do the students study every morning?\"",
+            options: [
+              "They study at the public school.",
+              "They study because they want to learn.",
+              "They study at eight o'clock.",
+              "They study with their English teacher."
+            ],
+            correctIndex: 0,
+            explanation: "A alternativa correta é a <strong>A</strong>.<br><br><strong>Análise da pergunta:</strong> <strong>Where do the students study every morning?</strong> (Onde os alunos estudam toda manhã?). Como começa com <strong>Where</strong> (Onde), a resposta precisa indicar um <strong>lugar</strong>.<br><br><strong>Tradução das opções:</strong><br>• <strong>A:</strong> <strong>They study at the public school.</strong> (Eles estudam na escola pública.) — <strong>CORRETO</strong> (indica o lugar).<br>• <strong>B:</strong> <strong>They study because they want to learn.</strong> (Eles estudam porque querem aprender.) — <strong>Incorreto</strong> (responde a <strong>Why</strong> - Por quê).<br>• <strong>C:</strong> <strong>They study at eight o'clock.</strong> (Eles estudam às oito horas.) — <strong>Incorreto</strong> (responde a <strong>When</strong> - Quando).<br>• <strong>D:</strong> <strong>They study with their English teacher.</strong> (Eles estudam com o professor de inglês deles.) — <strong>Incorreto</strong> (responde a <strong>Who</strong> - Com quem)."
+          },
+          {
+            prompt: "Read the question and choose the correct answer:\n\"Why did Maria miss the class yesterday?\"",
+            options: [
+              "She missed the class at school.",
+              "Because she was sick at home.",
+              "She missed the class on Monday.",
+              "Maria and her brother missed the class."
+            ],
+            correctIndex: 1,
+            explanation: "A alternativa correta é a <strong>B</strong>.<br><br><strong>Análise da pergunta:</strong> <strong>Why did Maria miss the class yesterday?</strong> (Por que a Maria perdeu a aula ontem?). A palavra <strong>Why</strong> (Por quê) exige um <strong>motivo</strong>, normalmente introduzido por <strong>because</strong> (porque).<br><br><strong>Tradução das opções:</strong><br>• <strong>A:</strong> <strong>She missed the class at school.</strong> (Ela perdeu a aula na escola.) — <strong>Incorreto</strong> (lugar).<br>• <strong>B:</strong> <strong>Because she was sick at home.</strong> (Porque ela estava doente em casa.) — <strong>CORRETO</strong> (apresenta o motivo).<br>• <strong>C:</strong> <strong>She missed the class on Monday.</strong> (Ela perdeu a aula na segunda-feira.) — <strong>Incorreto</strong> (tempo).<br>• <strong>D:</strong> <strong>Maria and her brother missed the class.</strong> (Maria e o irmão dela perderam a aula.) — <strong>Incorreto</strong> (pessoas)."
+          },
+          {
+            prompt: "Read the question and choose the correct answer:\n\"Who helps the poor children in the community?\"",
+            options: [
+              "In the community center.",
+              "Every Saturday afternoon.",
+              "Local volunteers help the children.",
+              "They help with food and books."
+            ],
+            correctIndex: 2,
+            explanation: "A alternativa correta é a <strong>C</strong>.<br><br><strong>Análise da pergunta:</strong> <strong>Who helps the poor children in the community?</strong> (Quem ajuda as crianças pobres na comunidade?). A palavra <strong>Who</strong> (Quem) pede a identificação de <strong>pessoas</strong>.<br><br><strong>Tradução das opções:</strong><br>• <strong>A:</strong> <strong>In the community center.</strong> (No centro comunitário.) — <strong>Incorreto</strong> (lugar).<br>• <strong>B:</strong> <strong>Every Saturday afternoon.</strong> (Todo sábado à tarde.) — <strong>Incorreto</strong> (tempo).<br>• <strong>C:</strong> <strong>Local volunteers help the children.</strong> (Voluntários locais ajudam as crianças.) — <strong>CORRETO</strong> (apresenta quem pratica a ação).<br>• <strong>D:</strong> <strong>They help with food and books.</strong> (Eles ajudam com comida e livros.) — <strong>Incorreto</strong> (responde a <strong>What</strong> / <strong>How</strong>)."
+          },
+          {
+            prompt: "Read the question and choose the correct answer:\n\"When did the new school open?\"",
+            options: [
+              "It opened in the city center.",
+              "The mayor opened the school.",
+              "It opened because the old one was small.",
+              "It opened in March 2024."
+            ],
+            correctIndex: 3,
+            explanation: "A alternativa correta é a <strong>D</strong>.<br><br><strong>Análise da pergunta:</strong> <strong>When did the new school open?</strong> (Quando a nova escola abriu?). A palavra <strong>When</strong> (Quando) exige uma <strong>data ou período de tempo</strong>.<br><br><strong>Tradução das opções:</strong><br>• <strong>A:</strong> <strong>It opened in the city center.</strong> (Ela abriu no centro da cidade.) — <strong>Incorreto</strong> (lugar).<br>• <strong>B:</strong> <strong>The mayor opened the school.</strong> (O prefeito abriu a escola.) — <strong>Incorreto</strong> (pessoa).<br>• <strong>C:</strong> <strong>It opened because the old one was small.</strong> (Ela abriu porque a antiga era pequena.) — <strong>Incorreto</strong> (motivo).<br>• <strong>D:</strong> <strong>It opened in March 2024.</strong> (Ela abriu em março de 2024.) — <strong>CORRETO</strong> (indica o tempo/data)."
+          },
+          {
+            prompt: "Read the question and choose the correct answer:\n\"How many computers are there in the classroom?\"",
+            options: [
+              "There are twenty computers.",
+              "They are on the big table.",
+              "The computers are very fast.",
+              "Students use the computers today."
+            ],
+            correctIndex: 0,
+            explanation: "A alternativa correta é a <strong>A</strong>.<br><br><strong>Análise da pergunta:</strong> <strong>How many computers are there in the classroom?</strong> (Quantos computadores há na sala de aula?). A expressão <strong>How many</strong> (Quantos/Quantas) pede um <strong>número</strong>.<br><br><strong>Tradução das opções:</strong><br>• <strong>A:</strong> <strong>There are twenty computers.</strong> (Há vinte computadores.) — <strong>CORRETO</strong> (informa a quantidade exata).<br>• <strong>B:</strong> <strong>They are on the big table.</strong> (Eles estão na mesa grande.) — <strong>Incorreto</strong> (lugar).<br>• <strong>C:</strong> <strong>The computers are very fast.</strong> (Os computadores são muito rápidos.) — <strong>Incorreto</strong> (característica).<br>• <strong>D:</strong> <strong>Students use the computers today.</strong> (Os alunos usam os computadores hoje.) — <strong>Incorreto</strong> (ação)."
+          },
+          // 5 de Lacuna _______ na pergunta + resposta ao lado
+          {
+            prompt: "Complete the question according to the answer next to it:\n\"_______ do you go to school?\" — Answer: \"I go to school by bus.\"",
+            options: [
+              "Who",
+              "How",
+              "When",
+              "Where"
+            ],
+            correctIndex: 1,
+            explanation: "A alternativa correta é a <strong>B</strong>.<br><br><strong>Análise do contexto:</strong> A resposta ao lado é <strong>I go to school by bus.</strong> (Eu vou para a escola de ônibus). Como <strong>by bus</strong> (de ônibus) indica o <strong>meio/modo</strong> de ir, a pergunta precisa começar com <strong>How</strong> (Como): <strong>How do you go to school?</strong> (Como você vai para a escola?).<br><br><strong>Tradução das opções:</strong><br>• <strong>A:</strong> <strong>Who</strong> (Quem) — <strong>Incorreto.</strong><br>• <strong>B:</strong> <strong>How</strong> (Como) — <strong>CORRETO.</strong><br>• <strong>C:</strong> <strong>When</strong> (Quando) — <strong>Incorreto.</strong><br>• <strong>D:</strong> <strong>Where</strong> (Onde) — <strong>Incorreto.</strong>"
+          },
+          {
+            prompt: "Complete the question according to the answer next to it:\n\"_______ is your brother reading now?\" — Answer: \"He is reading an English book.\"",
+            options: [
+              "Where",
+              "Why",
+              "What",
+              "Who"
+            ],
+            correctIndex: 2,
+            explanation: "A alternativa correta é a <strong>C</strong>.<br><br><strong>Análise do contexto:</strong> A resposta é <strong>He is reading an English book.</strong> (Ele está lendo um livro de inglês). Como <strong>an English book</strong> (um livro de inglês) é um <strong>objeto/coisa</strong>, usamos <strong>What</strong> (O quê): <strong>What is your brother reading now?</strong> (O que seu irmão está lendo agora?).<br><br><strong>Tradução das opções:</strong><br>• <strong>A:</strong> <strong>Where</strong> (Onde) — <strong>Incorreto.</strong><br>• <strong>B:</strong> <strong>Why</strong> (Por quê) — <strong>Incorreto.</strong><br>• <strong>C:</strong> <strong>What</strong> (O quê) — <strong>CORRETO.</strong><br>• <strong>D:</strong> <strong>Who</strong> (Quem) — <strong>Incorreto.</strong>"
+          },
+          {
+            prompt: "Complete the question according to the answer next to it:\n\"_______ are the boys running?\" — Answer: \"They are running in the park.\"",
+            options: [
+              "When",
+              "What",
+              "How many",
+              "Where"
+            ],
+            correctIndex: 3,
+            explanation: "A alternativa correta é a <strong>D</strong>.<br><br><strong>Análise do contexto:</strong> A resposta é <strong>They are running in the park.</strong> (Eles estão correndo no parque). Como <strong>in the park</strong> (no parque) é um <strong>lugar</strong>, a pergunta começa com <strong>Where</strong> (Onde): <strong>Where are the boys running?</strong> (Onde os meninos estão correndo?).<br><br><strong>Tradução das opções:</strong><br>• <strong>A:</strong> <strong>When</strong> (Quando) — <strong>Incorreto.</strong><br>• <strong>B:</strong> <strong>What</strong> (O quê) — <strong>Incorreto.</strong><br>• <strong>C:</strong> <strong>How many</strong> (Quantos) — <strong>Incorreto.</strong><br>• <strong>D:</strong> <strong>Where</strong> (Onde) — <strong>CORRETO.</strong>"
+          },
+          {
+            prompt: "Complete the question according to the answer next to it:\n\"_______ are you studying hard?\" — Answer: \"Because I have a big exam tomorrow.\"",
+            options: [
+              "Why",
+              "Who",
+              "Where",
+              "How"
+            ],
+            correctIndex: 0,
+            explanation: "A alternativa correta é a <strong>A</strong>.<br><br><strong>Análise do contexto:</strong> A resposta começa com <strong>Because</strong> (Porque): <strong>Because I have a big exam tomorrow.</strong> (Porque eu tenho uma prova grande amanhã). Toda resposta com <strong>because</strong> corresponde a uma pergunta com <strong>Why</strong> (Por quê): <strong>Why are you studying hard?</strong> (Por que você está estudando tanto?).<br><br><strong>Tradução das opções:</strong><br>• <strong>A:</strong> <strong>Why</strong> (Por quê) — <strong>CORRETO.</strong><br>• <strong>B:</strong> <strong>Who</strong> (Quem) — <strong>Incorreto.</strong><br>• <strong>C:</strong> <strong>Where</strong> (Onde) — <strong>Incorreto.</strong><br>• <strong>D:</strong> <strong>How</strong> (Como) — <strong>Incorreto.</strong>"
+          },
+          {
+            prompt: "Complete the question according to the answer next to it:\n\"_______ is talking to the principal?\" — Answer: \"Mrs. Silva is talking to her.\"",
+            options: [
+              "When",
+              "Who",
+              "What",
+              "How much"
+            ],
+            correctIndex: 1,
+            explanation: "A alternativa correta é a <strong>B</strong>.<br><br><strong>Análise do contexto:</strong> A resposta informa uma <strong>pessoa</strong>: <strong>Mrs. Silva is talking to her.</strong> (A Sra. Silva está falando com ela). Portanto, a pergunta deve começar com <strong>Who</strong> (Quem): <strong>Who is talking to the principal?</strong> (Quem está falando com a diretora?).<br><br><strong>Tradução das opções:</strong><br>• <strong>A:</strong> <strong>When</strong> (Quando) — <strong>Incorreto.</strong><br>• <strong>B:</strong> <strong>Who</strong> (Quem) — <strong>CORRETO.</strong><br>• <strong>C:</strong> <strong>What</strong> (O quê) — <strong>Incorreto.</strong><br>• <strong>D:</strong> <strong>How much</strong> (Quanto) — <strong>Incorreto.</strong>"
+          }
+        ]
+      },
+      {
+        id: 'present-continuous',
+        badge: 'Bloco 02',
+        title: 'Present Continuous (Ações no Momento)',
+        subtitle: 'A regra de ouro: Verbo TO BE conjugado + Verbo principal com -ING',
+        summaryHtml: `
+          <div class="space-y-3 text-xs sm:text-sm text-slate-200 leading-relaxed">
+            <p>O <strong>Present Continuous</strong> (Presente Contínuo) indica o que está acontecendo <strong>agora</strong>. Ele <strong>NUNCA</strong> funciona pela metade: você precisa obrigatoriamente de <strong>DUAS PEÇAS</strong> juntas:</p>
+            <div class="bg-sky-950/70 border border-sky-500/60 p-3 rounded-xl text-center font-bold text-sky-200">
+              1. Verbo TO BE (am / is / are) + 2. Verbo principal com -ING
+            </div>
+            <div class="bg-slate-950/70 p-3.5 rounded-xl border border-slate-700 space-y-2">
+              <p class="font-bold text-sky-300">1. Conjugação obrigatória do TO BE para cada pronome:</p>
+              <ul class="space-y-1">
+                <li>• <strong>I</strong> (Eu) → <strong>am</strong> (ou <strong>'m</strong>) — Ex.: <strong>I am studying</strong> (Eu estou estudando).</li>
+                <li>• <strong>He / She / It</strong> (Ele / Ela / Isso — ou 1 pessoa/coisa no singular) → <strong>is</strong> (ou <strong>'s</strong>) — Ex.: <strong>She is working</strong> (Ela está trabalhando).</li>
+                <li>• <strong>You / We / They</strong> (Você / Nós / Eles — ou plural) → <strong>are</strong> (ou <strong>'re</strong>) — Ex.: <strong>They are playing</strong> (Eles estão jogando).</li>
+              </ul>
+            </div>
+            <div class="bg-slate-950/70 p-3.5 rounded-xl border border-slate-700 space-y-2">
+              <p class="font-bold text-sky-300">2. As 3 formas da frase (não esqueça o TO BE nem o -ING!):</p>
+              <ul class="space-y-1">
+                <li>• <strong>Afirmativa:</strong> <strong>Lucas is reading a text now.</strong> (Lucas está lendo um texto agora.)</li>
+                <li>• <strong>Negativa:</strong> <strong>Lucas is not (isn't) reading a text now.</strong> (Lucas não está lendo um texto agora.)</li>
+                <li>• <strong>Interrogativa:</strong> <strong>Is Lucas reading a text now?</strong> (Lucas está lendo um texto agora?)</li>
+              </ul>
+              <p class="text-xs text-amber-300 pt-1">⚠️ <strong>Erro comum:</strong> Escrever <em>"She working"</em> (sem <strong>is</strong>) ou <em>"She is work"</em> (sem <strong>-ing</strong>) está <strong>ERRADO</strong>!</p>
+            </div>
+          </div>
+        `,
+        questions: [
+          // 5 de conjugação correta do verb to be
+          {
+            prompt: "Choose the correct conjugation of the verb TO BE to complete the sentence:\n\"My mother _______ cooking dinner in the kitchen right now.\"",
+            options: [
+              "are",
+              "is",
+              "am",
+              "be"
+            ],
+            correctIndex: 1,
+            explanation: "A alternativa correta é a <strong>B</strong>.<br><br><strong>Explicação:</strong> O sujeito da frase é <strong>My mother</strong> (Minha mãe), que equivale ao pronome <strong>She</strong> (Ela — singular). Para <strong>He / She / It</strong>, usamos obrigatoriamente <strong>is</strong>.<br><br><strong>Frase completa:</strong> <strong>My mother is cooking dinner in the kitchen right now.</strong> (Minha mãe está cozinhando o jantar na cozinha agora mesmo.)"
+          },
+          {
+            prompt: "Choose the correct conjugation of the verb TO BE to complete the sentence:\n\"The students _______ listening to the teacher at the moment.\"",
+            options: [
+              "is",
+              "am",
+              "are",
+              "being"
+            ],
+            correctIndex: 2,
+            explanation: "A alternativa correta é a <strong>C</strong>.<br><br><strong>Explicação:</strong> O sujeito é <strong>The students</strong> (Os alunos — plural), que equivale a <strong>They</strong> (Eles). Para <strong>You / We / They</strong>, usamos obrigatoriamente <strong>are</strong>.<br><br><strong>Frase completa:</strong> <strong>The students are listening to the teacher at the moment.</strong> (Os alunos estão ouvindo o professor no momento.)"
+          },
+          {
+            prompt: "Choose the correct conjugation of the verb TO BE to complete the sentence:\n\"I _______ writing my English homework today.\"",
+            options: [
+              "am",
+              "is",
+              "are",
+              "do"
+            ],
+            correctIndex: 0,
+            explanation: "A alternativa correta é a <strong>A</strong>.<br><br><strong>Explicação:</strong> Para o pronome <strong>I</strong> (Eu), a única forma correta do verbo <strong>to be</strong> no presente é <strong>am</strong>.<br><br><strong>Frase completa:</strong> <strong>I am writing my English homework today.</strong> (Eu estou escrevendo minha tarefa de inglês hoje.)"
+          },
+          {
+            prompt: "Choose the correct conjugation of the verb TO BE to complete the sentence:\n\"Pedro and I _______ helping our friends with the project.\"",
+            options: [
+              "is",
+              "am",
+              "be",
+              "are"
+            ],
+            correctIndex: 3,
+            explanation: "A alternativa correta é a <strong>D</strong>.<br><br><strong>Explicação:</strong> <strong>Pedro and I</strong> (Pedro e eu) significa <strong>We</strong> (Nós — plural). Para <strong>We</strong>, usamos sempre <strong>are</strong>.<br><br><strong>Frase completa:</strong> <strong>Pedro and I are helping our friends with the project.</strong> (Pedro e eu estamos ajudando nossos amigos com o projeto.)"
+          },
+          {
+            prompt: "Choose the correct conjugation of the verb TO BE to complete the sentence:\n\"Look! The bus _______ arriving at the station now.\"",
+            options: [
+              "are",
+              "is",
+              "am",
+              "does"
+            ],
+            correctIndex: 1,
+            explanation: "A alternativa correta é a <strong>B</strong>.<br><br><strong>Explicação:</strong> <strong>The bus</strong> (O ônibus) é uma coisa no singular, equivalendo a <strong>It</strong>. Para <strong>It</strong>, usamos <strong>is</strong>.<br><br><strong>Frase completa:</strong> <strong>Look! The bus is arriving at the station now.</strong> (Olhe! O ônibus está chegando à estação agora.)"
+          },
+          // 5 de selecionar a única frase escrita corretamente no present continuous (variando afirmativa, negativa e interrogativa)
+          {
+            prompt: "Select the ONLY sentence written correctly in the Present Continuous (Affirmative):",
+            options: [
+              "She studying English in her bedroom now.",
+              "She is study English in her bedroom now.",
+              "She is studying English in her bedroom now.",
+              "She are studying English in her bedroom now."
+            ],
+            correctIndex: 2,
+            explanation: "A alternativa correta é a <strong>C</strong>.<br><br><strong>Análise das opções:</strong><br>• <strong>A:</strong> <em>She studying...</em> — <strong>Incorreto</strong> (faltou o verbo <strong>to be</strong>: <strong>is</strong>).<br>• <strong>B:</strong> <em>She is study...</em> — <strong>Incorreto</strong> (faltou o <strong>-ing</strong> no verbo principal).<br>• <strong>C:</strong> <strong>She is studying English in her bedroom now.</strong> (Ela está estudando inglês no quarto dela agora.) — <strong>CORRETO</strong> (tem <strong>is</strong> + <strong>studying</strong>).<br>• <strong>D:</strong> <em>She are studying...</em> — <strong>Incorreto</strong> (para <strong>She</strong> usamos <strong>is</strong>, não <strong>are</strong>)."
+          },
+          {
+            prompt: "Select the ONLY sentence written correctly in the Present Continuous (Negative):",
+            options: [
+              "They are not watching TV at the moment.",
+              "They not watching TV at the moment.",
+              "They isn't watching TV at the moment.",
+              "They are not watch TV at the moment."
+            ],
+            correctIndex: 0,
+            explanation: "A alternativa correta é a <strong>A</strong>.<br><br><strong>Análise das opções:</strong><br>• <strong>A:</strong> <strong>They are not watching TV at the moment.</strong> (Eles não estão assistindo TV no momento.) — <strong>CORRETO</strong> (sujeito <strong>They</strong> + <strong>are not</strong> + verbo com <strong>-ing</strong>).<br>• <strong>B:</strong> <em>They not watching...</em> — <strong>Incorreto</strong> (faltou o <strong>are</strong>).<br>• <strong>C:</strong> <em>They isn't watching...</em> — <strong>Incorreto</strong> (<strong>isn't</strong> é singular; o certo seria <strong>aren't</strong>).<br>• <strong>D:</strong> <em>They are not watch...</em> — <strong>Incorreto</strong> (faltou o <strong>-ing</strong> em <strong>watch</strong>)."
+          },
+          {
+            prompt: "Select the ONLY sentence written correctly in the Present Continuous (Interrogative):",
+            options: [
+              "Is your father work today?",
+              "Your father is working today?",
+              "Are your father working today?",
+              "Is your father working today?"
+            ],
+            correctIndex: 3,
+            explanation: "A alternativa correta é a <strong>D</strong>.<br><br><strong>Análise das opções:</strong><br>• <strong>A:</strong> <em>Is your father work today?</em> — <strong>Incorreto</strong> (faltou o <strong>-ing</strong> no verbo <strong>work</strong>).<br>• <strong>B:</strong> <em>Your father is working today?</em> — <strong>Incorreto</strong> (na pergunta, o verbo <strong>to be</strong> vai para o início da frase).<br>• <strong>C:</strong> <em>Are your father working today?</em> — <strong>Incorreto</strong> (<strong>your father</strong> = <strong>he</strong>, então usa-se <strong>Is</strong>).<br>• <strong>D:</strong> <strong>Is your father working today?</strong> (Seu pai está trabalhando hoje?) — <strong>CORRETO</strong> (<strong>Is</strong> no início + sujeito + verbo com <strong>-ing</strong>)."
+          },
+          {
+            prompt: "Select the ONLY sentence written correctly in the Present Continuous (Negative):",
+            options: [
+              "I am not play video games right now.",
+              "I am not playing video games right now.",
+              "I not am playing video games right now.",
+              "I isn't playing video games right now."
+            ],
+            correctIndex: 1,
+            explanation: "A alternativa correta é a <strong>B</strong>.<br><br><strong>Análise das opções:</strong><br>• <strong>A:</strong> <em>I am not play...</em> — <strong>Incorreto</strong> (faltou o <strong>-ing</strong>).<br>• <strong>B:</strong> <strong>I am not playing video games right now.</strong> (Eu não estou jogando videogame agora mesmo.) — <strong>CORRETO</strong> (<strong>I am not</strong> + <strong>playing</strong>).<br>• <strong>C:</strong> <em>I not am playing...</em> — <strong>Incorreto</strong> (o <strong>not</strong> vem sempre depois do <strong>am</strong>).<br>• <strong>D:</strong> <em>I isn't playing...</em> — <strong>Incorreto</strong> (com <strong>I</strong> usa-se <strong>am not</strong>)."
+          },
+          {
+            prompt: "Select the ONLY sentence written correctly in the Present Continuous (Interrogative):",
+            options: [
+              "Are they cleaning the classroom now?",
+              "Is they cleaning the classroom now?",
+              "Are they clean the classroom now?",
+              "They cleaning the classroom now?"
+            ],
+            correctIndex: 0,
+            explanation: "A alternativa correta é a <strong>A</strong>.<br><br><strong>Análise das opções:</strong><br>• <strong>A:</strong> <strong>Are they cleaning the classroom now?</strong> (Eles estão limpando a sala de aula agora?) — <strong>CORRETO</strong> (<strong>Are</strong> no início + <strong>they</strong> + <strong>cleaning</strong>).<br>• <strong>B:</strong> <em>Is they...</em> — <strong>Incorreto</strong> (com <strong>they</strong> usa-se <strong>Are</strong>).<br>• <strong>C:</strong> <em>Are they clean...</em> — <strong>Incorreto</strong> (faltou o <strong>-ing</strong>).<br>• <strong>D:</strong> <em>They cleaning...</em> — <strong>Incorreto</strong> (faltou o <strong>Are</strong>)."
+          },
+          // 5 de Wh- questions + present continuous -> resposta correta
+          {
+            prompt: "Read the question and choose the correct answer:\n\"What is Ana doing in the library right now?\"",
+            options: [
+              "She reads a book yesterday.",
+              "She is reading a science book.",
+              "She reading a science book.",
+              "They are reading in the library."
+            ],
+            correctIndex: 1,
+            explanation: "A alternativa correta é a <strong>B</strong>.<br><br><strong>Análise da pergunta:</strong> <strong>What is Ana doing in the library right now?</strong> (O que a Ana está fazendo na biblioteca agora mesmo?). A resposta precisa estar no <strong>Present Continuous</strong> para <strong>She</strong> (Ela).<br><br><strong>Tradução das opções:</strong><br>• <strong>A:</strong> <em>She reads a book yesterday.</em> — <strong>Incorreto</strong> (mistura presente simples com passado).<br>• <strong>B:</strong> <strong>She is reading a science book.</strong> (Ela está lendo um livro de ciências.) — <strong>CORRETO</strong> (<strong>She</strong> + <strong>is</strong> + <strong>reading</strong>).<br>• <strong>C:</strong> <em>She reading a science book.</em> — <strong>Incorreto</strong> (faltou o <strong>is</strong>).<br>• <strong>D:</strong> <em>They are reading in the library.</em> (Eles estão lendo na biblioteca.) — <strong>Incorreto</strong> (a pergunta é sobre <strong>Ana</strong> - singular)."
+          },
+          {
+            prompt: "Read the question and choose the correct answer:\n\"Where are the children playing soccer?\"",
+            options: [
+              "They playing soccer at school.",
+              "He is playing soccer in the street.",
+              "They are playing in the school yard.",
+              "They are play in the park."
+            ],
+            correctIndex: 2,
+            explanation: "A alternativa correta é a <strong>C</strong>.<br><br><strong>Análise da pergunta:</strong> <strong>Where are the children playing soccer?</strong> (Onde as crianças estão jogando futebol?).<br><br><strong>Tradução das opções:</strong><br>• <strong>A:</strong> <em>They playing...</em> — <strong>Incorreto</strong> (faltou o <strong>are</strong>).<br>• <strong>B:</strong> <em>He is playing...</em> — <strong>Incorreto</strong> (<strong>the children</strong> = plural / <strong>They</strong>).<br>• <strong>C:</strong> <strong>They are playing in the school yard.</strong> (Elas estão jogando no pátio da escola.) — <strong>CORRETO</strong> (responde ao lugar <strong>Where</strong> e usa <strong>are playing</strong>).<br>• <strong>D:</strong> <em>They are play...</em> — <strong>Incorreto</strong> (faltou o <strong>-ing</strong>)."
+          },
+          {
+            prompt: "Read the question and choose the correct answer:\n\"Who is helping you with your English homework?\"",
+            options: [
+              "My older sister is helping me.",
+              "My older sister helping me.",
+              "I am helping in the afternoon.",
+              "Because the homework is difficult."
+            ],
+            correctIndex: 0,
+            explanation: "A alternativa correta é a <strong>A</strong>.<br><br><strong>Análise da pergunta:</strong> <strong>Who is helping you with your English homework?</strong> (Quem está ajudando você com sua tarefa de inglês?).<br><br><strong>Tradução das opções:</strong><br>• <strong>A:</strong> <strong>My older sister is helping me.</strong> (Minha irmã mais velha está me ajudando.) — <strong>CORRETO</strong> (responde a <strong>Who</strong> e mantém <strong>is helping</strong>).<br>• <strong>B:</strong> <em>My older sister helping me.</em> — <strong>Incorreto</strong> (faltou o <strong>is</strong>).<br>• <strong>C:</strong> <em>I am helping in the afternoon.</em> — <strong>Incorreto</strong> (não diz quem ajuda).<br>• <strong>D:</strong> <em>Because the homework is difficult.</em> — <strong>Incorreto</strong> (responde a <strong>Why</strong>)."
+          },
+          {
+            prompt: "Read the question and choose the correct answer:\n\"Why are those people protesting in the street?\"",
+            options: [
+              "They protesting in front of the hospital.",
+              "They are protest for better schools.",
+              "In front of the city hall.",
+              "Because they are demanding better healthcare."
+            ],
+            correctIndex: 3,
+            explanation: "A alternativa correta é a <strong>D</strong>.<br><br><strong>Análise da pergunta:</strong> <strong>Why are those people protesting in the street?</strong> (Por que aquelas pessoas estão protestando na rua?).<br><br><strong>Tradução das opções:</strong><br>• <strong>A:</strong> <em>They protesting...</em> — <strong>Incorreto</strong> (faltou <strong>are</strong> e não dá o motivo).<br>• <strong>B:</strong> <em>They are protest...</em> — <strong>Incorreto</strong> (faltou <strong>-ing</strong>).<br>• <strong>C:</strong> <em>In front of the city hall.</em> — <strong>Incorreto</strong> (responde a <strong>Where</strong>).<br>• <strong>D:</strong> <strong>Because they are demanding better healthcare.</strong> (Porque elas estão exigindo saúde melhor.) — <strong>CORRETO</strong> (usa <strong>Because</strong> + <strong>are demanding</strong>)."
+          },
+          {
+            prompt: "Read the question and choose the correct answer:\n\"What are you and Carlos studying today?\"",
+            options: [
+              "We studying Simple Past.",
+              "We are studying Comparatives.",
+              "You are studying in the classroom.",
+              "He is studying Math."
+            ],
+            correctIndex: 1,
+            explanation: "A alternativa correta é a <strong>B</strong>.<br><br><strong>Análise da pergunta:</strong> <strong>What are you and Carlos studying today?</strong> (O que você e o Carlos estão estudando hoje?). Quando alguém pergunta para <strong>you and Carlos</strong> (você e Carlos), respondemos com <strong>We</strong> (Nós).<br><br><strong>Tradução das opções:</strong><br>• <strong>A:</strong> <em>We studying Simple Past.</em> — <strong>Incorreto</strong> (faltou o <strong>are</strong>).<br>• <strong>B:</strong> <strong>We are studying Comparatives.</strong> (Nós estamos estudando Comparativos.) — <strong>CORRETO</strong> (<strong>We</strong> + <strong>are</strong> + <strong>studying</strong>).<br>• <strong>C:</strong> <em>You are studying in the classroom.</em> — <strong>Incorreto</strong> (responde a <strong>Where</strong>).<br>• <strong>D:</strong> <em>He is studying Math.</em> — <strong>Incorreto</strong> (apenas 1 pessoa)."
+          }
+        ]
+      },
+      {
+        id: 'adverbs-manner',
+        badge: 'Bloco 03',
+        title: 'Adverbs of Manner (Advérbios de Modo)',
+        subtitle: 'Como a ação acontece, posição na frase e regras/exceções de escrita',
+        summaryHtml: `
+          <div class="space-y-3 text-xs sm:text-sm text-slate-200 leading-relaxed">
+            <p>Os <strong>Adverbs of Manner</strong> (Advérbios de Modo) mostram <strong>COMO</strong> uma ação é feita (respondem à pergunta <strong>How?</strong> — Como?).</p>
+            <div class="bg-slate-950/70 p-3.5 rounded-xl border border-slate-700 space-y-2">
+              <p class="font-bold text-sky-300">1. Onde eles ficam na frase? (Posição Normativa)</p>
+              <p>Na ordem padrão do inglês, o advérbio de modo vem <strong>DEPOIS do verbo principal</strong> (ou depois do complemento/objeto do verbo):</p>
+              <ul class="space-y-1">
+                <li>• <strong>She speaks quietly.</strong> (Ela fala silenciosamente.) — <em>Logo após o verbo.</em></li>
+                <li>• <strong>He answered the questions carefully.</strong> (Ele respondeu às perguntas cuidadosamente.) — <em>Após o objeto, nunca entre o verbo e o objeto!</em></li>
+              </ul>
+            </div>
+            <div class="bg-slate-950/70 p-3.5 rounded-xl border border-slate-700 space-y-2">
+              <p class="font-bold text-sky-300">2. Como escrever: Regra Geral e Exceções Importantes</p>
+              <ul class="space-y-1.5">
+                <li>• <strong>Regra Geral (+ -LY):</strong> <strong>quick</strong> (rápido) → <strong>quickly</strong> (rapidamente); <strong>slow</strong> (lento) → <strong>slowly</strong> (lentamente); <strong>careful</strong> (cuidadoso) → <strong>carefully</strong> (cuidadosamente — dobra o <strong>l</strong>!).</li>
+                <li>• <strong>Terminados em Consoante + Y (troca Y por -ILY):</strong> <strong>easy</strong> (fácil) → <strong>easily</strong> (facilmente); <strong>happy</strong> (feliz) → <strong>happily</strong> (felizmente); <strong>angry</strong> (bravo) → <strong>angrily</strong> (bravamente).</li>
+                <li>• <strong>Terminados em -LE (tira o E e coloca -Y):</strong> <strong>simple</strong> (simples) → <strong>simply</strong> (simplesmente); <strong>terrible</strong> (terrível) → <strong>terribly</strong> (terrivelmente).</li>
+                <li>• <strong>Terminados em -IC (ganham -ALLY):</strong> <strong>basic</strong> (básico) → <strong>basically</strong> (basicamente); <strong>automatic</strong> → <strong>automatically</strong>.</li>
+                <li>• <strong>⚠️ EXCEÇÕES IRREGULARES (NÃO usam -LY!):</strong>
+                  <br>— <strong>good</strong> (bom) → <strong>well</strong> (bem)
+                  <br>— <strong>fast</strong> (rápido) → <strong>fast</strong> (rapidamente — <em>"fastly" não existe!</em>)
+                  <br>— <strong>hard</strong> (duro/difícil) → <strong>hard</strong> (arduamente / com esforço — <em>"hardly" significa "quase nunca"!</em>)
+                </li>
+              </ul>
+            </div>
+          </div>
+        `,
+        questions: [
+          {
+            prompt: "Choose the correct option to complete the sentence:\n\"The teacher explained the rules _______ so everyone could understand.\"",
+            options: [
+              "clear",
+              "clearly",
+              "clearily",
+              "clearlly"
+            ],
+            correctIndex: 1,
+            explanation: "A alternativa correta é a <strong>B</strong>.<br><br><strong>Explicação:</strong> Precisamos de um advérbio de modo para indicar <strong>como</strong> o professor explicou as regras. O adjetivo <strong>clear</strong> (claro) segue a regra geral e recebe apenas <strong>-ly</strong>: <strong>clearly</strong> (claramente).<br><br><strong>Frase completa:</strong> <strong>The teacher explained the rules clearly.</strong> (O professor explicou as regras claramente.)"
+          },
+          {
+            prompt: "Choose the correct spelling of the adverb formed from 'easy' to complete the sentence:\n\"With good internet, students can find information _______.\"",
+            options: [
+              "easyly",
+              "easely",
+              "easily",
+              "easy"
+            ],
+            correctIndex: 2,
+            explanation: "A alternativa correta é a <strong>C</strong>.<br><br><strong>Explicação:</strong> Regra ortográfica importante: quando o adjetivo termina em <strong>consoante + y</strong> (como <strong>easy</strong> - fácil), trocamos o <strong>y</strong> por <strong>-ily</strong>: <strong>easily</strong> (facilmente).<br><br><strong>Frase completa:</strong> <strong>With good internet, students can find information easily.</strong> (Com boa internet, os alunos conseguem encontrar informações facilmente.)"
+          },
+          {
+            prompt: "Pay attention to irregular adverbs! Choose the correct word:\n\"Lucas speaks English very _______ because he practices every day.\"",
+            options: [
+              "goodly",
+              "good",
+              "bestly",
+              "well"
+            ],
+            correctIndex: 3,
+            explanation: "A alternativa correta é a <strong>D</strong>.<br><br><strong>Explicação:</strong> O adjetivo <strong>good</strong> (bom) é uma <strong>exceção irregular</strong>: ele nunca vira <em>goodly</em>. Sua forma de advérbio de modo é <strong>well</strong> (bem).<br><br><strong>Frase completa:</strong> <strong>Lucas speaks English very well.</strong> (Lucas fala inglês muito bem.)"
+          },
+          {
+            prompt: "Pay attention to irregular adverbs! Choose the correct word:\n\"The cheetah runs very _______ to catch its food.\"",
+            options: [
+              "fast",
+              "fastly",
+              "fastily",
+              "fasterly"
+            ],
+            correctIndex: 0,
+            explanation: "A alternativa correta é a <strong>A</strong>.<br><br><strong>Explicação:</strong> <strong>Fast</strong> (rápido / rapidamente) é um advérbio irregular invariável — ele <strong>não ganha -ly</strong> (a palavra <em>fastly</em> não existe em inglês).<br><br><strong>Frase completa:</strong> <strong>The cheetah runs very fast.</strong> (O guepardo corre muito rapidamente.)"
+          },
+          {
+            prompt: "Pay attention to meaning and exceptions! Choose the correct word:\n\"Poor workers work _______ every day to support their families.\"",
+            options: [
+              "hardly",
+              "hard",
+              "hardily",
+              "harder"
+            ],
+            correctIndex: 1,
+            explanation: "A alternativa correta é a <strong>B</strong>.<br><br><strong>Explicação:</strong> Cuidado com essa armadilha clássica! Para dizer que alguém trabalha <strong>arduamente / com muito esforço</strong>, usamos <strong>hard</strong>. A palavra <em>hardly</em> existe, mas significa <em>quase nunca / mal</em> (sentido oposto!).<br><br><strong>Frase completa:</strong> <strong>Poor workers work hard every day.</strong> (Trabalhadores pobres trabalham arduamente todos os dias.)"
+          },
+          {
+            prompt: "Choose the ONLY sentence with the correct normative position of the Adverb of Manner:",
+            options: [
+              "She read carefully the text before the test.",
+              "She carefully the text read before the test.",
+              "She read the text carefully before the test.",
+              "Carefully she the text read before the test."
+            ],
+            correctIndex: 2,
+            explanation: "A alternativa correta é a <strong>C</strong>.<br><br><strong>Explicação:</strong> Na norma padrão do inglês, não colocamos o advérbio de modo entre o verbo (<strong>read</strong>) e o objeto (<strong>the text</strong>). O advérbio vai <strong>depois do objeto</strong>.<br><br><strong>Frase correta:</strong> <strong>She read the text carefully before the test.</strong> (Ela leu o texto cuidadosamente antes da prova.)"
+          },
+          {
+            prompt: "Choose the correct spelling of the adverb formed from 'careful':\n\"Please, cross the street _______.\"",
+            options: [
+              "carefuly",
+              "careful",
+              "carefulily",
+              "carefully"
+            ],
+            correctIndex: 3,
+            explanation: "A alternativa correta é a <strong>D</strong>.<br><br><strong>Explicação:</strong> Quando o adjetivo já termina em <strong>-l</strong> (como <strong>careful</strong> - cuidadoso) e adicionamos o sufixo <strong>-ly</strong>, ficamos com <strong>dois L's</strong>: <strong>carefully</strong> (cuidadosamente).<br><br><strong>Frase completa:</strong> <strong>Please, cross the street carefully.</strong> (Por favor, atravesse a rua cuidadosamente.)"
+          },
+          {
+            prompt: "Choose the correct spelling of the adverb formed from 'simple':\n\"You can solve this problem _______ by reading the question word.\"",
+            options: [
+              "simply",
+              "simplely",
+              "simpily",
+              "simple"
+            ],
+            correctIndex: 0,
+            explanation: "A alternativa correta é a <strong>A</strong>.<br><br><strong>Explicação:</strong> Quando o adjetivo termina em <strong>-le</strong> (como <strong>simple</strong> - simples), cortamos o <strong>e</strong> final e colocamos <strong>-y</strong>: <strong>simply</strong> (simplesmente).<br><br><strong>Frase completa:</strong> <strong>You can solve this problem simply.</strong> (Você pode resolver este problema simplesmente.)"
+          },
+          {
+            prompt: "Choose the correct spelling of the adverb formed from 'basic':\n\"The two schools have _______ the same number of students.\"",
+            options: [
+              "basicly",
+              "basically",
+              "basicily",
+              "basic"
+            ],
+            correctIndex: 1,
+            explanation: "A alternativa correta é a <strong>B</strong>.<br><br><strong>Explicação:</strong> Adjetivos terminados em <strong>-ic</strong> (como <strong>basic</strong> - básico) recebem <strong>-ally</strong> para virar advérbio de modo: <strong>basically</strong> (basicamente).<br><br><strong>Frase completa:</strong> <strong>The two schools have basically the same number of students.</strong> (As duas escolas têm basicamente o mesmo número de alunos.)"
+          },
+          {
+            prompt: "Choose the ONLY sentence with the correct normative position and spelling:",
+            options: [
+              "The students entered quiet the classroom.",
+              "The students entered the classroom quiet.",
+              "The students entered the classroom quietly.",
+              "The students quietly the classroom entered."
+            ],
+            correctIndex: 2,
+            explanation: "A alternativa correta é a <strong>C</strong>.<br><br><strong>Explicação:</strong> O adjetivo <strong>quiet</strong> (quieto/silencioso) transforma-se no advérbio <strong>quietly</strong> (silenciosamente) e posiciona-se após o complemento <strong>the classroom</strong> (a sala de aula).<br><br><strong>Frase correta:</strong> <strong>The students entered the classroom quietly.</strong> (Os alunos entraram na sala de aula silenciosamente.)"
+          }
+        ]
+      },
+      {
+        id: 'comparatives-superlatives',
+        badge: 'Bloco 04',
+        title: 'Comparatives & Superlatives',
+        subtitle: 'Comparar 2 coisas vs. destacar 1 contra todo o grupo + Dica das Vogais',
+        summaryHtml: `
+          <div class="space-y-3 text-xs sm:text-sm text-slate-200 leading-relaxed">
+            <p>Para nunca confundir <strong>Comparativo</strong> e <strong>Superlativo</strong>, olhe as <strong>palavras-pista</strong> na frase:</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="bg-sky-950/70 border border-sky-500/60 p-3 rounded-xl space-y-1.5">
+                <p class="font-bold text-sky-300">1. COMPARATIVE (Compara 2 coisas)</p>
+                <p>Pista visual obrigatória: a palavra <strong>than</strong> (do que).</p>
+                <p>• Curta: <strong>-ER + than</strong> → <strong>faster than</strong> (mais rápido que)</p>
+                <p>• Longa: <strong>MORE + palavra + than</strong> → <strong>more important than</strong> (mais importante que)</p>
+              </div>
+              <div class="bg-indigo-950/70 border border-indigo-400/60 p-3 rounded-xl space-y-1.5">
+                <p class="font-bold text-indigo-300">2. SUPERLATIVE (Destaca 1 de TODOS)</p>
+                <p>Pista visual obrigatória: <strong>the</strong> (o/a mais...) + grupo (<strong>in the world</strong>, <strong>of all</strong>).</p>
+                <p>• Curta: <strong>the + -EST</strong> → <strong>the fastest</strong> (o mais rápido)</p>
+                <p>• Longa: <strong>the MOST + palavra</strong> → <strong>the most important</strong> (o mais importante)</p>
+              </div>
+            </div>
+            <div class="bg-amber-950/50 border border-amber-400/60 p-3 rounded-xl space-y-1">
+              <p class="font-bold text-amber-300">💡 Dica Prática das Vogais (Tamanho da Palavra):</p>
+              <p>Embora não seja uma regra absoluta da gramática, contar as <strong>vogais (a, e, i, o, u)</strong> da palavra ajuda muito a identificar o tamanho dela:</p>
+              <ul class="space-y-1">
+                <li>• <strong>Até 2 vogais</strong> → normalmente é <strong>CURTA</strong> (usa <strong>-er</strong> / <strong>-est</strong>). Ex.: <strong>f<u>a</u>st</strong> (1 vogal), <strong>ch<u>ea</u>p</strong> (2 vogais), <strong>s<u>a</u>f<u>e</u></strong> (2 vogais).</li>
+                <li>• <strong>3 ou mais vogais</strong> → normalmente é <strong>LONGA</strong> (usa <strong>more</strong> / <strong>the most</strong>). Ex.: <strong><u>i</u>mp<u>o</u>rt<u>a</u>nt</strong> (3 vogais), <strong><u>e</u>xp<u>e</u>ns<u>i</u>v<u>e</u></strong> (4 vogais).</li>
+              </ul>
+            </div>
+            <div class="bg-slate-950/70 p-3 rounded-xl border border-slate-700">
+              <p class="font-bold text-sky-300">⚠️ Irregulares obrigatórios:</p>
+              <p>• <strong>good</strong> (bom) → <strong>better than</strong> (melhor que) → <strong>the best</strong> (o melhor)</p>
+              <p>• <strong>bad</strong> (ruim) → <strong>worse than</strong> (pior que) → <strong>the worst</strong> (o pior)</p>
+            </div>
+          </div>
+        `,
+        questions: [
+          {
+            prompt: "Identify if the sentence needs a Comparative or a Superlative:\n\"Private schools are usually _______ public schools in rural areas.\"",
+            options: [
+              "richer than",
+              "the richest"
+            ],
+            correctIndex: 0,
+            explanation: "A alternativa correta é a <strong>A</strong>.<br><br><strong>Explicação:</strong> A frase compara diretamente <strong>dois grupos</strong>: <strong>Private schools</strong> (escolas particulares) e <strong>public schools</strong> (escolas públicas). O adjetivo <strong>rich</strong> (rico — 1 vogal, curto) recebe <strong>-er + than</strong>: <strong>richer than</strong> (mais ricas do que)."
+          },
+          {
+            prompt: "Identify if the sentence needs a Comparative or a Superlative:\n\"Education is _______ weapon to change the world.\"",
+            options: [
+              "more powerful than",
+              "the most powerful"
+            ],
+            correctIndex: 1,
+            explanation: "A alternativa correta é a <strong>B</strong>.<br><br><strong>Explicação:</strong> Não há comparação entre duas coisas com <em>than</em>; a frase destaca a educação contra <strong>todo o mundo</strong> (<strong>to change the world</strong>). Como <strong>powerful</strong> tem 3 vogais (palavra longa), usamos o superlativo <strong>the most powerful</strong> (a mais poderosa)."
+          },
+          {
+            prompt: "Identify if the sentence needs a Comparative or a Superlative:\n\"This neighborhood has _______ hospital in the entire city.\"",
+            options: [
+              "the worst",
+              "worse than"
+            ],
+            correctIndex: 0,
+            explanation: "A alternativa correta é a <strong>A</strong>.<br><br><strong>Explicação:</strong> A expressão <strong>in the entire city</strong> (na cidade inteira) mostra que este hospital se destaca entre <strong>todos</strong> da cidade. Por isso usamos o superlativo irregular de <strong>bad</strong>: <strong>the worst</strong> (o pior)."
+          },
+          {
+            prompt: "Identify if the sentence needs a Comparative or a Superlative:\n\"A bus ticket is _______ a plane ticket.\"",
+            options: [
+              "cheaper than",
+              "the cheapest"
+            ],
+            correctIndex: 0,
+            explanation: "A alternativa correta é a <strong>A</strong>.<br><br><strong>Explicação:</strong> Estamos comparando <strong>duas coisas</strong>: <strong>a bus ticket</strong> (uma passagem de ônibus) e <strong>a plane ticket</strong> (uma passagem de avião). O adjetivo <strong>cheap</strong> (barato — 2 vogais, curto) fica <strong>cheaper than</strong> (mais barata do que)."
+          },
+          {
+            prompt: "Identify if the sentence needs a Comparative or a Superlative:\n\"Mount Everest is _______ mountain in the world.\"",
+            options: [
+              "higher than",
+              "the highest"
+            ],
+            correctIndex: 1,
+            explanation: "A alternativa correta é a <strong>B</strong>.<br><br><strong>Explicação:</strong> A expressão <strong>in the world</strong> (no mundo) indica destaque máximo entre todas as montanhas. Por isso usamos o superlativo <strong>the highest</strong> (a mais alta)."
+          },
+          {
+            prompt: "Identify if the sentence needs a Comparative or a Superlative:\n\"Learning English is _______ learning Mandarin for Brazilians.\"",
+            options: [
+              "the easiest",
+              "easier than"
+            ],
+            correctIndex: 1,
+            explanation: "A alternativa correta é a <strong>B</strong>.<br><br><strong>Explicação:</strong> A frase compara <strong>dois idiomas</strong>: <strong>English</strong> e <strong>Mandarin</strong>. Logo, usamos o comparativo <strong>easier than</strong> (mais fácil do que)."
+          },
+          {
+            prompt: "Identify if the sentence needs a Comparative or a Superlative:\n\"Health is _______ money.\"",
+            options: [
+              "more important than",
+              "the most important"
+            ],
+            correctIndex: 0,
+            explanation: "A alternativa correta é a <strong>A</strong>.<br><br><strong>Explicação:</strong> Há comparação direta entre <strong>Health</strong> (Saúde) e <strong>money</strong> (dinheiro). Como <strong>important</strong> tem 3 vogais (longo), usamos <strong>more important than</strong> (mais importante do que)."
+          },
+          {
+            prompt: "Identify if the sentence needs a Comparative or a Superlative:\n\"Yesterday was _______ day of the year!\"",
+            options: [
+              "colder than",
+              "the coldest"
+            ],
+            correctIndex: 1,
+            explanation: "A alternativa correta é a <strong>B</strong>.<br><br><strong>Explicação:</strong> A expressão <strong>of the year</strong> (do ano) destaca um único dia em relação a todos os outros dias do ano. Usamos o superlativo <strong>the coldest</strong> (o mais frio)."
+          },
+          {
+            prompt: "Identify if the sentence needs a Comparative or a Superlative:\n\"Modern computers are _______ old computers.\"",
+            options: [
+              "the fastest",
+              "faster than"
+            ],
+            correctIndex: 1,
+            explanation: "A alternativa correta é a <strong>B</strong>.<br><br><strong>Explicação:</strong> A frase compara <strong>Modern computers</strong> (computadores modernos) com <strong>old computers</strong> (computadores antigos). Com <strong>fast</strong> (1 vogal, curto), usamos <strong>faster than</strong> (mais rápidos do que)."
+          },
+          {
+            prompt: "Identify if the sentence needs a Comparative or a Superlative:\n\"Maria is _______ student in our classroom.\"",
+            options: [
+              "the best",
+              "better than"
+            ],
+            correctIndex: 0,
+            explanation: "A alternativa correta é a <strong>A</strong>.<br><br><strong>Explicação:</strong> A expressão <strong>in our classroom</strong> (na nossa sala de aula) coloca Maria em destaque diante de toda a turma. O superlativo irregular de <strong>good</strong> é <strong>the best</strong> (a melhor)."
+          },
+          {
+            prompt: "Identify if the sentence needs a Comparative or a Superlative:\n\"That luxury car is _______ vehicle in the store.\"",
+            options: [
+              "more expensive than",
+              "the most expensive"
+            ],
+            correctIndex: 1,
+            explanation: "A alternativa correta é a <strong>B</strong>.<br><br><strong>Explicação:</strong> A expressão <strong>in the store</strong> (na loja) compara aquele carro com todos os outros da loja. Como <strong>expensive</strong> tem 4 vogais (longo), usamos <strong>the most expensive</strong> (o mais caro)."
+          },
+          {
+            prompt: "Identify if the sentence needs a Comparative or a Superlative:\n\"Big cities are usually _______ small villages.\"",
+            options: [
+              "more dangerous than",
+              "the most dangerous"
+            ],
+            correctIndex: 0,
+            explanation: "A alternativa correta é a <strong>A</strong>.<br><br><strong>Explicação:</strong> A frase compara <strong>Big cities</strong> (cidades grandes) com <strong>small villages</strong> (vilarejos pequenos). Com <strong>dangerous</strong> (4 vogais, longo), usamos <strong>more dangerous than</strong> (mais perigosas do que)."
+          },
+          {
+            prompt: "Identify if the sentence needs a Comparative or a Superlative:\n\"The Amazon is _______ rainforest on Earth.\"",
+            options: [
+              "larger than",
+              "the largest"
+            ],
+            correctIndex: 1,
+            explanation: "A alternativa correta é a <strong>B</strong>.<br><br><strong>Explicação:</strong> A expressão <strong>on Earth</strong> (na Terra) indica que a Amazônia é a maior de todas no planeta. Usamos o superlativo <strong>the largest</strong> (a maior)."
+          },
+          {
+            prompt: "Identify if the sentence needs a Comparative or a Superlative:\n\"Your smartphone is _______ mine.\"",
+            options: [
+              "the newest",
+              "newer than"
+            ],
+            correctIndex: 1,
+            explanation: "A alternativa correta é a <strong>B</strong>.<br><br><strong>Explicação:</strong> A frase compara <strong>Your smartphone</strong> (seu celular) com <strong>mine</strong> (o meu). Com <strong>new</strong> (1 vogal, curto), usamos <strong>newer than</strong> (mais novo do que)."
+          },
+          {
+            prompt: "Identify if the sentence needs a Comparative or a Superlative:\n\"Water is _______ soda for your health.\"",
+            options: [
+              "better than",
+              "the best"
+            ],
+            correctIndex: 0,
+            explanation: "A alternativa correta é a <strong>A</strong>.<br><br><strong>Explicação:</strong> Há comparação direta entre <strong>Water</strong> (água) e <strong>soda</strong> (refrigerante). O comparativo irregular de <strong>good</strong> é <strong>better than</strong> (melhor do que)."
+          },
+          {
+            prompt: "Identify if the sentence needs a Comparative or a Superlative:\n\"This is _______ movie I have ever watched!\"",
+            options: [
+              "funnier than",
+              "the funniest"
+            ],
+            correctIndex: 1,
+            explanation: "A alternativa correta é a <strong>B</strong>.<br><br><strong>Explicação:</strong> A expressão <strong>I have ever watched</strong> (que eu já assisti) destaca este filme acima de todos os outros já vistos. Usamos o superlativo <strong>the funniest</strong> (o mais engraçado)."
+          },
+          {
+            prompt: "Identify if the sentence needs a Comparative or a Superlative:\n\"São Paulo is _______ Aracaju.\"",
+            options: [
+              "bigger than",
+              "the biggest"
+            ],
+            correctIndex: 0,
+            explanation: "A alternativa correta é a <strong>A</strong>.<br><br><strong>Explicação:</strong> A frase compara <strong>duas cidades</strong>: <strong>São Paulo</strong> e <strong>Aracaju</strong>. Com <strong>big</strong> (1 vogal, curto), dobramos o <strong>g</strong> e usamos <strong>bigger than</strong> (maior do que)."
+          },
+          {
+            prompt: "Identify if the sentence needs a Comparative or a Superlative:\n\"Lack of clean water is _______ problem in that village.\"",
+            options: [
+              "more serious than",
+              "the most serious"
+            ],
+            correctIndex: 1,
+            explanation: "A alternativa correta é a <strong>B</strong>.<br><br><strong>Explicação:</strong> A expressão <strong>in that village</strong> (naquele vilarejo) destaca esse problema como o mais grave de todos ali. Como <strong>serious</strong> tem 4 vogais (longo), usamos <strong>the most serious</strong> (o mais sério)."
+          },
+          {
+            prompt: "Identify if the sentence needs a Comparative or a Superlative:\n\"Studying with a teacher is _______ studying alone.\"",
+            options: [
+              "the easiest",
+              "easier than"
+            ],
+            correctIndex: 1,
+            explanation: "A alternativa correta é a <strong>B</strong>.<br><br><strong>Explicação:</strong> A frase compara <strong>duas maneiras de estudar</strong>: <strong>with a teacher</strong> (com um professor) e <strong>alone</strong> (sozinho). Por isso usamos <strong>easier than</strong> (mais fácil do que)."
+          },
+          {
+            prompt: "Identify if the sentence needs a Comparative or a Superlative:\n\"He is _______ runner on the school team.\"",
+            options: [
+              "the slowest",
+              "slower than"
+            ],
+            correctIndex: 0,
+            explanation: "A alternativa correta é a <strong>A</strong>.<br><br><strong>Explicação:</strong> A expressão <strong>on the school team</strong> (na equipe da escola) destaca o corredor em relação a todo o time. Com <strong>slow</strong> (1 vogal, curto), usamos <strong>the slowest</strong> (o mais lento)."
+          }
+        ]
+      },
+      {
+        id: 'simple-past',
+        badge: 'Bloco 05',
+        title: 'Simple Past (Passado Simples)',
+        subtitle: 'Ações concluídas no passado: Regulares, Irregulares, Negativa e Interrogativa',
+        summaryHtml: `
+          <div class="space-y-3 text-xs sm:text-sm text-slate-200 leading-relaxed">
+            <p>O <strong>Simple Past</strong> mostra ações que <strong>já começaram e terminaram no passado</strong>. Palavras-pista: <strong>yesterday</strong> (ontem), <strong>last week/year</strong> (semana/ano passado), <strong>ago</strong> (atrás), <strong>in 2020</strong> (em 2020).</p>
+            <div class="bg-slate-950/70 p-3.5 rounded-xl border border-slate-700 space-y-2">
+              <p class="font-bold text-sky-300">1. Negativa e Interrogativa (O verbo volta ao normal!)</p>
+              <p>Quando usamos <strong>didn't</strong> (não) ou <strong>Did</strong> (no início da pergunta), o verbo principal <strong>NÃO ganha -ed</strong> e não fica no irregular:</p>
+              <ul class="space-y-1">
+                <li>• <strong>Negativa:</strong> <strong>They didn't have internet.</strong> (Eles não tinham internet.) — <em>Nunca "didn't had"!</em></li>
+                <li>• <strong>Interrogativa:</strong> <strong>Did she go to school yesterday?</strong> (Ela foi para a escola ontem?) — <em>Nunca "Did she went"!</em></li>
+                <li>• <strong>Exceção (Verbo TO BE no passado):</strong> <strong>was / wasn't</strong> (singular) e <strong>were / weren't</strong> (plural) não usam <em>did</em>. Ex.: <strong>They weren't at home.</strong> (Eles não estavam em casa.)</li>
+              </ul>
+            </div>
+            <div class="bg-slate-950/70 p-3.5 rounded-xl border border-slate-700 space-y-2">
+              <p class="font-bold text-sky-300">2. Afirmativa — As 5 Regras dos Verbos Regulares (+ -ED):</p>
+              <ul class="space-y-1">
+                <li>• <strong>1. Regra Geral (+ -ED):</strong> <strong>work</strong> → <strong>worked</strong> (trabalhou); <strong>help</strong> → <strong>helped</strong> (ajudou).</li>
+                <li>• <strong>2. Terminados em -E (+ -D):</strong> <strong>live</strong> → <strong>lived</strong> (morou); <strong>close</strong> → <strong>closed</strong> (fechou).</li>
+                <li>• <strong>3. Consoante + Y (troca Y por -IED):</strong> <strong>study</strong> → <strong>studied</strong> (estudou); <strong>cry</strong> → <strong>cried</strong> (chorou).</li>
+                <li>• <strong>4. Vogal + Y (mantém o Y e + -ED):</strong> <strong>play</strong> → <strong>played</strong> (jogou/tocou); <strong>stay</strong> → <strong>stayed</strong> (ficou).</li>
+                <li>• <strong>5. CVC curto/tônico (dobra a última consoante + -ED):</strong> <strong>stop</strong> → <strong>stopped</strong> (parou); <strong>plan</strong> → <strong>planned</strong> (planejou).</li>
+              </ul>
+            </div>
+            <div class="bg-slate-950/70 p-3.5 rounded-xl border border-slate-700 space-y-1">
+              <p class="font-bold text-sky-300">3. Principais Verbos Irregulares (Mudam na Afirmativa):</p>
+              <p><strong>go → went</strong> (foi) • <strong>have → had</strong> (teve/tinha) • <strong>do → did</strong> (fez) • <strong>see → saw</strong> (viu) • <strong>make → made</strong> (fez/criou) • <strong>buy → bought</strong> (comprou) • <strong>write → wrote</strong> (escreveu) • <strong>take → took</strong> (pegou/levou).</p>
+            </div>
+          </div>
+        `,
+        questions: [
+          // 6 questões focadas em estruturas negativas e interrogativas
+          {
+            prompt: "Choose the ONLY grammatically correct NEGATIVE sentence in the Simple Past:",
+            options: [
+              "Poor families didn't had computers during the pandemic.",
+              "Poor families not had computers during the pandemic.",
+              "Poor families didn't have computers during the pandemic.",
+              "Poor families don't had computers during the pandemic."
+            ],
+            correctIndex: 2,
+            explanation: "A alternativa correta é a <strong>C</strong>.<br><br><strong>Explicação:</strong> Na negativa do Simple Past, usamos <strong>didn't</strong> + o verbo principal na <strong>forma base</strong> (<strong>have</strong>, e nunca <em>had</em>).<br><br><strong>Frase correta:</strong> <strong>Poor families didn't have computers during the pandemic.</strong> (Famílias pobres não tinham computadores durante a pandemia.)"
+          },
+          {
+            prompt: "Choose the ONLY grammatically correct INTERROGATIVE sentence in the Simple Past:",
+            options: [
+              "Did the students went to the museum last week?",
+              "Did the students go to the museum last week?",
+              "Do the students went to the museum last week?",
+              "Went the students to the museum last week?"
+            ],
+            correctIndex: 1,
+            explanation: "A alternativa correta é a <strong>B</strong>.<br><br><strong>Explicação:</strong> Quando colocamos o auxiliar <strong>Did</strong> no início da pergunta, o verbo volta para a forma normal (<strong>go</strong>, e nunca <em>went</em>).<br><br><strong>Frase correta:</strong> <strong>Did the students go to the museum last week?</strong> (Os alunos foram ao museu na semana passada?)"
+          },
+          {
+            prompt: "Complete the negative sentence correctly:\n\"Carlos _______ study for the English test yesterday.\"",
+            options: [
+              "didn't",
+              "wasn't",
+              "don't",
+              "didn't studied"
+            ],
+            correctIndex: 0,
+            explanation: "A alternativa correta é a <strong>A</strong>.<br><br><strong>Explicação:</strong> Como já existe o verbo principal <strong>study</strong> na forma normal logo após a lacuna, precisamos apenas do auxiliar negativo <strong>didn't</strong>.<br><br><strong>Frase completa:</strong> <strong>Carlos didn't study for the English test yesterday.</strong> (Carlos não estudou para a prova de inglês ontem.)"
+          },
+          {
+            prompt: "Complete the question in the Simple Past:\n\"_______ you see the news about education last night?\"",
+            options: [
+              "Do",
+              "Were",
+              "Saw",
+              "Did"
+            ],
+            correctIndex: 3,
+            explanation: "A alternativa correta é a <strong>D</strong>.<br><br><strong>Explicação:</strong> A expressão <strong>last night</strong> (ontem à noite) indica passado, e o verbo <strong>see</strong> (ver) está na forma base. Por isso abrimos a pergunta com <strong>Did</strong>.<br><br><strong>Frase completa:</strong> <strong>Did you see the news about education last night?</strong> (Você viu a notícia sobre educação ontem à noite?)"
+          },
+          {
+            prompt: "Pay attention to the verb TO BE in the past! Choose the correct negative form:\n\"The classrooms _______ open on Sunday.\"",
+            options: [
+              "didn't",
+              "wasn't",
+              "weren't",
+              "aren't"
+            ],
+            correctIndex: 2,
+            explanation: "A alternativa correta é a <strong>C</strong>.<br><br><strong>Explicação:</strong> Com o verbo <strong>to be</strong> no passado, não usamos <em>didn't</em>. Como <strong>The classrooms</strong> (As salas de aula) está no plural, usamos <strong>weren't</strong> (não estavam).<br><br><strong>Frase completa:</strong> <strong>The classrooms weren't open on Sunday.</strong> (As salas de aula não estavam abertas no domingo.)"
+          },
+          {
+            prompt: "Choose the ONLY grammatically correct question in the Simple Past:",
+            options: [
+              "What did she bought at the bookstore?",
+              "What she bought at the bookstore?",
+              "What did she buy at the bookstore?",
+              "What does she bought at the bookstore?"
+            ],
+            correctIndex: 2,
+            explanation: "A alternativa correta é a <strong>C</strong>.<br><br><strong>Explicação:</strong> Com o auxiliar <strong>did</strong> na pergunta, o verbo <strong>buy</strong> (comprar) fica na forma normal, e não no passado <em>bought</em>.<br><br><strong>Frase correta:</strong> <strong>What did she buy at the bookstore?</strong> (O que ela comprou na livraria?)"
+          },
+          // 10 questões focadas nas afirmativas: 5 regras dos regulares + 5 principais irregulares
+          {
+            prompt: "[Regular Verb — Regra Geral] Complete the affirmative sentence:\n\"The volunteers _______ (work) hard to build the new library.\"",
+            options: [
+              "worked",
+              "workied",
+              "workked",
+              "working"
+            ],
+            correctIndex: 0,
+            explanation: "A alternativa correta é a <strong>A</strong>.<br><br><strong>Explicação (Regra Geral):</strong> A maioria dos verbos regulares recebe apenas <strong>-ed</strong> no final: <strong>work → worked</strong> (trabalharam)."
+          },
+          {
+            prompt: "[Regular Verb — Terminado em -E] Complete the affirmative sentence:\n\"Many schools _______ (close) during the health crisis in 2020.\"",
+            options: [
+              "closeed",
+              "closed",
+              "closied",
+              "closing"
+            ],
+            correctIndex: 1,
+            explanation: "A alternativa correta é a <strong>B</strong>.<br><br><strong>Explicação (Terminados em -E):</strong> Como o verbo <strong>close</strong> (fechar) já termina com a letra <strong>e</strong>, adicionamos apenas <strong>-d</strong>: <strong>closed</strong> (fecharam)."
+          },
+          {
+            prompt: "[Regular Verb — Consoante + Y] Complete the affirmative sentence:\n\"Maria _______ (study) all weekend for the bilingual exam.\"",
+            options: [
+              "studyed",
+              "studed",
+              "studied",
+              "studying"
+            ],
+            correctIndex: 2,
+            explanation: "A alternativa correta é a <strong>C</strong>.<br><br><strong>Explicação (Consoante + Y):</strong> O verbo <strong>study</strong> termina em <strong>consoante (d) + y</strong>. Trocamos o <strong>y</strong> por <strong>-ied</strong>: <strong>studied</strong> (estudou)."
+          },
+          {
+            prompt: "[Regular Verb — Vogal + Y] Complete the affirmative sentence:\n\"The children _______ (play) soccer in the school yard yesterday.\"",
+            options: [
+              "plaied",
+              "playyed",
+              "plaid",
+              "played"
+            ],
+            correctIndex: 3,
+            explanation: "A alternativa correta é a <strong>D</strong>.<br><br><strong>Explicação (Vogal + Y):</strong> Como antes do <strong>y</strong> há uma <strong>vogal (a)</strong> em <strong>play</strong>, mantemos o <strong>y</strong> e acrescentamos apenas <strong>-ed</strong>: <strong>played</strong> (jogaram)."
+          },
+          {
+            prompt: "[Regular Verb — CVC] Complete the affirmative sentence:\n\"The bus _______ (stop) in front of the school gate.\"",
+            options: [
+              "stopped",
+              "stoped",
+              "stopied",
+              "stopping"
+            ],
+            correctIndex: 0,
+            explanation: "A alternativa correta é a <strong>A</strong>.<br><br><strong>Explicação (Regra CVC):</strong> O verbo curto <strong>stop</strong> termina em <strong>Consoante + Vogal + Consoante (t-o-p)</strong>. Dobramos a última consoante (<strong>p</strong>) antes de colocar <strong>-ed</strong>: <strong>stopped</strong> (parou)."
+          },
+          {
+            prompt: "[Irregular Verb] Complete the affirmative sentence:\n\"Last year, the government _______ (build) three new schools in the region.\"",
+            options: [
+              "builded",
+              "built",
+              "building",
+              "builds"
+            ],
+            correctIndex: 1,
+            explanation: "A alternativa correta é a <strong>B</strong>.<br><br><strong>Explicação (Verbo Irregular):</strong> O verbo <strong>build</strong> (construir) é irregular e não usa <em>-ed</em>. Seu passado é <strong>built</strong> (construiu)."
+          },
+          {
+            prompt: "[Irregular Verb] Complete the affirmative sentence:\n\"Yesterday, my friends and I _______ (go) to the public library.\"",
+            options: [
+              "goed",
+              "gone",
+              "went",
+              "going"
+            ],
+            correctIndex: 2,
+            explanation: "A alternativa correta é a <strong>C</strong>.<br><br><strong>Explicação (Verbo Irregular):</strong> O verbo <strong>go</strong> (ir) muda completamente no Simple Past para <strong>went</strong> (fomos)."
+          },
+          {
+            prompt: "[Irregular Verb] Complete the affirmative sentence:\n\"In 2020, wealthy students _______ (have) fast internet at home.\"",
+            options: [
+              "haved",
+              "has",
+              "having",
+              "had"
+            ],
+            correctIndex: 3,
+            explanation: "A alternativa correta é a <strong>D</strong>.<br><br><strong>Explicação (Verbo Irregular):</strong> O passado do verbo <strong>have</strong> (ter) é <strong>had</strong> (tinham)."
+          },
+          {
+            prompt: "[Irregular Verb] Complete the affirmative sentence:\n\"The teacher _______ (write) all the important words on the board.\"",
+            options: [
+              "wrote",
+              "writed",
+              "written",
+              "writing"
+            ],
+            correctIndex: 0,
+            explanation: "A alternativa correta é a <strong>A</strong>.<br><br><strong>Explicação (Verbo Irregular):</strong> O passado do verbo <strong>write</strong> (escrever) é <strong>wrote</strong> (escreveu)."
+          },
+          {
+            prompt: "[Irregular Verb] Complete the affirmative sentence:\n\"We _______ (see) an interesting documentary about social inequality.\"",
+            options: [
+              "seed",
+              "saw",
+              "seen",
+              "seeing"
+            ],
+            correctIndex: 1,
+            explanation: "A alternativa correta é a <strong>B</strong>.<br><br><strong>Explicação (Verbo Irregular):</strong> O passado do verbo <strong>see</strong> (ver) é <strong>saw</strong> (vimos)."
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. DADOS DAS DUAS PROVAS OFICIAIS (VALENDO 10.0 CADA)
+    // =========================================================================
+    const examsData = {
+      'prova1': {
+        title: 'PROVA 1 — AVALIAÇÃO BILÍNGUE DE INGLÊS',
+        subtitle: 'Tema Central: Inequality in Education in Brazil',
+        textTitle: 'Inequality in Education in Brazil',
+        // Dois parágrafos A1 CEFR com ~5 linhas cheias cada
+        paragraphs: [
+          "Education in Brazil is very different for rich and poor students today. In big cities, wealthy families pay for private schools with modern computers, clean classrooms, and fast internet. These students also have extra English classes and many books at home, so they learn easily every day. However, in poor neighborhoods and rural areas, public schools often have old buildings and few materials. Many children do not have a computer or Wi-Fi at home to study after school.",
+          "Because of this big gap, poor students face harder challenges than rich students. Sometimes, teenagers leave school early because they need to work and help their families with money. During the last years, many teachers and volunteers worked hard to change this sad reality in Brazil. They donated tablets, created free reading projects, and helped young people enter universities. Quality education is the most important key to build a fairer country for everyone."
+        ],
+        questions: [
+          // Q1: True or False baseada no texto (6 frases)
+          {
+            type: 'true_false',
+            blockTag: 'Text Comprehension: Inequality',
+            blockId: 'text-comprehension',
+            title: 'QUESTÃO 1 — Reading Comprehension (True or False)',
+            instruction: 'Read the text "Inequality in Education in Brazil" and mark each statement as TRUE (Verdadeiro) or FALSE (Falso):',
+            items: [
+              {
+                statement: "1. Education in Brazil is equal for rich and poor students.",
+                correct: false,
+                reason: "Falso — O texto diz logo na primeira linha que a educação é muito diferente (<strong>is very different</strong>) para alunos ricos e pobres."
+              },
+              {
+                statement: "2. Private schools in big cities usually have modern computers and fast internet.",
+                correct: true,
+                reason: "Verdadeiro — O primeiro parágrafo afirma que escolas particulares têm computadores modernos e internet rápida (<strong>modern computers... and fast internet</strong>)."
+              },
+              {
+                statement: "3. All children in poor neighborhoods have Wi-Fi at home.",
+                correct: false,
+                reason: "Falso — O texto diz que muitas crianças não têm computador ou Wi-Fi em casa (<strong>Many children do not have a computer or Wi-Fi at home</strong>)."
+              },
+              {
+                statement: "4. Some teenagers leave school early because they need to work.",
+                correct: true,
+                reason: "Verdadeiro — O segundo parágrafo confirma que adolescentes saem da escola cedo para trabalhar e ajudar a família (<strong>leave school early because they need to work</strong>)."
+              },
+              {
+                statement: "5. Teachers and volunteers donated tablets and created free reading projects.",
+                correct: true,
+                reason: "Verdadeiro — O texto menciona que professores e voluntários doaram tablets e criaram projetos gratuitos de leitura (<strong>donated tablets, created free reading projects</strong>)."
+              },
+              {
+                statement: "6. According to the text, quality education is not important for the country.",
+                correct: false,
+                reason: "Falso — A última frase afirma que educação de qualidade é a chave mais importante (<strong>the most important key</strong>) para construir um país mais justo."
+              }
+            ]
+          },
+          // Q2: Unscramble the words (botões clicáveis que ocupam lugar e podem ser removidos)
+          {
+            type: 'unscramble',
+            blockTag: 'Question Words & Present Continuous',
+            blockId: 'present-continuous',
+            title: 'QUESTÃO 2 — Unscramble the Words',
+            instruction: 'Click the word buttons in the correct order to form each sentence. Click a placed word to remove it and try again:',
+            items: [
+              {
+                hint: "Dica (Present Continuous — Afirmativa): Os alunos estão estudando inglês agora.",
+                words: ["The", "students", "are", "studying", "English", "now."],
+                scrambled: ["studying", "now.", "The", "are", "English", "students"]
+              },
+              {
+                hint: "Dica (Question Word + Present Continuous): Onde ela está morando hoje?",
+                words: ["Where", "is", "she", "living", "today?"],
+                scrambled: ["living", "Where", "today?", "she", "is"]
+              },
+              {
+                hint: "Dica (Simple Past — Negativa): Eles não tinham computadores na escola.",
+                words: ["They", "didn't", "have", "computers", "at", "school."],
+                scrambled: ["computers", "didn't", "school.", "They", "at", "have"]
+              }
+            ]
+          },
+          // Q3: Dropdown (cortina) com comparativo e superlativo de superioridade (5 itens)
+          {
+            type: 'dropdown_comp',
+            blockTag: 'Comparatives & Superlatives',
+            blockId: 'comparatives-superlatives',
+            title: 'QUESTÃO 3 — Comparatives vs. Superlatives',
+            instruction: 'Select the correct option (Comparative or Superlative) from each dropdown menu to complete the sentences:',
+            items: [
+              {
+                before: "1. Private schools often have",
+                after: "classrooms than old public schools.",
+                options: ["cleaner", "the cleanest"],
+                correct: "cleaner",
+                reason: "Há comparação direta entre duas coisas com a pista <strong>than</strong> → Comparativo: <strong>cleaner</strong> (mais limpas)."
+              },
+              {
+                before: "2. Quality education is",
+                after: "tool to fight poverty in Brazil.",
+                options: ["more important than", "the most important"],
+                correct: "the most important",
+                reason: "Destaca a educação contra todas as outras ferramentas no Brasil → Superlativo: <strong>the most important</strong> (a mais importante)."
+              },
+              {
+                before: "3. Studying with fast internet is",
+                after: "studying without Wi-Fi.",
+                options: ["easier than", "the easiest"],
+                correct: "easier than",
+                reason: "Compara duas situações de estudo com a pista <strong>than</strong> → Comparativo: <strong>easier than</strong> (mais fácil do que)."
+              },
+              {
+                before: "4. That rural village has",
+                after: "school building in the whole state.",
+                options: ["worse than", "the worst"],
+                correct: "the worst",
+                reason: "Destaque máximo dentro de todo o estado (<strong>in the whole state</strong>) → Superlativo irregular: <strong>the worst</strong> (o pior)."
+              },
+              {
+                before: "5. Having good teachers is",
+                after: "having expensive tablets.",
+                options: ["better than", "the best"],
+                correct: "better than",
+                reason: "Compara dois fatores com a pista <strong>than</strong> → Comparativo irregular: <strong>better than</strong> (melhor do que)."
+              }
+            ]
+          },
+          // Q4: Drag and drop Adverbs of Manner (6 itens)
+          {
+            type: 'drag_adverbs',
+            blockTag: 'Adverbs of Manner',
+            blockId: 'adverbs-manner',
+            title: 'QUESTÃO 4 — Drag & Drop: Adverbs of Manner',
+            instruction: 'Drag each Adverb of Manner to the correct sentence slot (or click a placed adverb to remove it):',
+            bank: ["carefully", "well", "hard", "quietly", "easily", "fast"],
+            items: [
+              {
+                before: "1. Students must read the exam questions",
+                after: "before answering.",
+                correct: "carefully",
+                reason: "<strong>carefully</strong> (cuidadosamente) mostra como ler as questões."
+              },
+              {
+                before: "2. Lucas speaks and writes English very",
+                after: "now.",
+                correct: "well",
+                reason: "<strong>well</strong> (bem) é o advérbio irregular de <em>good</em>."
+              },
+              {
+                before: "3. Volunteers work",
+                after: "every weekend to help poor schools.",
+                correct: "hard",
+                reason: "<strong>hard</strong> (arduamente / com esforço) é a forma correta sem <em>-ly</em>."
+              },
+              {
+                before: "4. Everyone entered the library",
+                after: "not to disturb the readers.",
+                correct: "quietly",
+                reason: "<strong>quietly</strong> (silenciosamente) indica como entraram na biblioteca."
+              },
+              {
+                before: "5. With a good dictionary, you can understand new words",
+                after: ".",
+                correct: "easily",
+                reason: "<strong>easily</strong> (facilmente) segue a regra <em>easy → easily</em>."
+              },
+              {
+                before: "6. Technology is changing schools very",
+                after: "today.",
+                correct: "fast",
+                reason: "<strong>fast</strong> (rapidamente) é invariável e não recebe <em>-ly</em>."
+              }
+            ]
+          },
+          // Q5: Matching Simple Past Q&A (5 itens)
+          {
+            type: 'matching_past',
+            blockTag: 'Simple Past & Question Words',
+            blockId: 'simple-past',
+            title: 'QUESTÃO 5 — Match the Questions to the Answers (Simple Past)',
+            instruction: 'Select the matching answer for each Simple Past question:',
+            answersPool: [
+              { id: "A", text: "Because she didn't have internet at home." },
+              { id: "B", text: "They donated fifty tablets to the school." },
+              { id: "C", text: "He went to the public library yesterday." },
+              { id: "D", text: "Yes, they did. They loved the English class." },
+              { id: "E", text: "The project started in 2023." }
+            ],
+            items: [
+              {
+                question: "1. Where did William go yesterday?",
+                correctId: "C",
+                reason: "<strong>Where</strong> (Onde) pede lugar → <strong>He went to the public library yesterday.</strong>"
+              },
+              {
+                question: "2. Why did Ana miss the online class?",
+                correctId: "A",
+                reason: "<strong>Why</strong> (Por quê) pede motivo → <strong>Because she didn't have internet at home.</strong>"
+              },
+              {
+                question: "3. What did the volunteers donate?",
+                correctId: "B",
+                reason: "<strong>What</strong> (O quê) pede objeto → <strong>They donated fifty tablets to the school.</strong>"
+              },
+              {
+                question: "4. When did the reading project start?",
+                correctId: "E",
+                reason: "<strong>When</strong> (Quando) pede data/ano → <strong>The project started in 2023.</strong>"
+              },
+              {
+                question: "5. Did the students enjoy the lesson?",
+                correctId: "D",
+                reason: "Pergunta fechada com <strong>Did</strong> → <strong>Yes, they did.</strong>"
+              }
+            ]
+          },
+          // Q6: Drag/reorder sentences in chronological order (William's last weekend - shuffled)
+          {
+            type: 'order_story',
+            blockTag: 'Simple Past (Narrative Order)',
+            blockId: 'simple-past',
+            title: "QUESTÃO 6 — Put William's Last Weekend in Order",
+            instruction: "Drag and drop the sentences (or use the up/down arrows) to put the story of William's last weekend in the correct chronological order (1 to 5):",
+            correctOrder: [
+              "On Saturday morning, William woke up early and ate breakfast with his family.",
+              "After breakfast, he went to the community center to help children with English.",
+              "At noon, William and the volunteers ate lunch together at a small restaurant.",
+              "In the afternoon, he played soccer with his friends in the park.",
+              "Finally, on Sunday night, William studied for his school test and went to bed."
+            ],
+            initialShuffled: [
+              "At noon, William and the volunteers ate lunch together at a small restaurant.",
+              "Finally, on Sunday night, William studied for his school test and went to bed.",
+              "On Saturday morning, William woke up early and ate breakfast with his family.",
+              "In the afternoon, he played soccer with his friends in the park.",
+              "After breakfast, he went to the community center to help children with English."
+            ],
+            explanation: "A sequência cronológica correta acompanha os marcadores de tempo do fim de semana:<br><strong>1. On Saturday morning...</strong> (No sábado de manhã, acordou cedo e tomou café.)<br><strong>2. After breakfast...</strong> (Depois do café, foi ao centro comunitário.)<br><strong>3. At noon...</strong> (Ao meio-dia, almoçou com os voluntários.)<br><strong>4. In the afternoon...</strong> (À tarde, jogou futebol com os amigos.)<br><strong>5. Finally, on Sunday night...</strong> (Finalmente, no domingo à noite, estudou e foi dormir.)"
+          }
+        ]
+      },
+      'prova2': {
+        title: 'PROVA 2 — AVALIAÇÃO BILÍNGUE DE INGLÊS',
+        subtitle: 'Tema Central: Inequality in Education Around the World',
+        textTitle: 'Inequality in Education Around the World',
+        // Texto totalmente novo (não é cópia do primeiro), vocabulário A1 CEFR, 2 parágrafos de ~5 linhas cheias
+        paragraphs: [
+          "Millions of children around the world still cannot go to school every day. In rich countries, almost all boys and girls finish high school and use digital technology in class. They learn science, math, and foreign languages in safe buildings with trained teachers. On the other hand, in many poor nations, wars, long distances, and lack of money stop children from studying. Some students walk for two hours every morning just to reach a small classroom.",
+          "Girls often suffer more from educational inequality than boys in several regions. Many poor families keep their daughters at home to clean the house or care for younger brothers. Last year, international organizations opened new community schools and trained local teachers in Africa and Asia. These programs gave free uniforms, healthy meals, and solar lamps to poor students. When every child has access to school, the whole world becomes stronger and more peaceful."
+        ],
+        questions: [
+          // Q1: True or False baseada no texto (6 frases)
+          {
+            type: 'true_false',
+            blockTag: 'Text Comprehension: Inequality',
+            blockId: 'text-comprehension',
+            title: 'QUESTÃO 1 — Reading Comprehension (True or False)',
+            instruction: 'Read the text "Inequality in Education Around the World" and mark each statement as TRUE (Verdadeiro) or FALSE (Falso):',
+            items: [
+              {
+                statement: "1. Every child in the world goes to school every day.",
+                correct: false,
+                reason: "Falso — A primeira frase afirma que milhões de crianças ainda não conseguem ir à escola (<strong>still cannot go to school</strong>)."
+              },
+              {
+                statement: "2. In rich countries, students learn in safe buildings with trained teachers.",
+                correct: true,
+                reason: "Verdadeiro — O primeiro parágrafo confirma que em países ricos os alunos estudam em prédios seguros com professores treinados (<strong>safe buildings with trained teachers</strong>)."
+              },
+              {
+                statement: "3. Wars, long distances, and lack of money stop some children from studying.",
+                correct: true,
+                reason: "Verdadeiro — O texto cita exatamente esses três fatores: guerras, longas distâncias e falta de dinheiro (<strong>wars, long distances, and lack of money</strong>)."
+              },
+              {
+                statement: "4. Boys suffer more from educational inequality than girls in all regions.",
+                correct: false,
+                reason: "Falso — O segundo parágrafo diz o oposto: meninas frequentemente sofrem mais (<strong>Girls often suffer more... than boys</strong>)."
+              },
+              {
+                statement: "5. International organizations gave free uniforms and healthy meals to poor students.",
+                correct: true,
+                reason: "Verdadeiro — O texto afirma que esses programas deram uniformes gratuitos, refeições saudáveis e lâmpadas solares (<strong>free uniforms, healthy meals, and solar lamps</strong>)."
+              },
+              {
+                statement: "6. Some poor families keep their daughters at home to help with housework.",
+                correct: true,
+                reason: "Verdadeiro — O segundo parágrafo diz que muitas famílias mantêm as filhas em casa para limpar ou cuidar dos irmãos mais novos (<strong>keep their daughters at home to clean... or care for younger brothers</strong>)."
+              }
+            ]
+          },
+          // Q2: Unscramble the words (pessoas, verbos e situações diferentes)
+          {
+            type: 'unscramble',
+            blockTag: 'Question Words & Present Continuous',
+            blockId: 'present-continuous',
+            title: 'QUESTÃO 2 — Unscramble the Words',
+            instruction: 'Click the word buttons in the correct order to form each sentence. Click a placed word to remove it and try again:',
+            items: [
+              {
+                hint: "Dica (Present Continuous — Negativa): Ele não está assistindo televisão agora.",
+                words: ["He", "is", "not", "watching", "television", "now."],
+                scrambled: ["watching", "He", "now.", "not", "television", "is"]
+              },
+              {
+                hint: "Dica (Question Word + Present Continuous): Por que eles estão correndo rápido?",
+                words: ["Why", "are", "they", "running", "fast?"],
+                scrambled: ["running", "are", "Why", "fast?", "they"]
+              },
+              {
+                hint: "Dica (Simple Past — Interrogativa): Você comprou o livro ontem?",
+                words: ["Did", "you", "buy", "the", "book", "yesterday?"],
+                scrambled: ["book", "Did", "yesterday?", "buy", "you", "the"]
+              }
+            ]
+          },
+          // Q3: Dropdown Comparatives vs Superlatives (5 itens diferentes)
+          {
+            type: 'dropdown_comp',
+            blockTag: 'Comparatives & Superlatives',
+            blockId: 'comparatives-superlatives',
+            title: 'QUESTÃO 3 — Comparatives vs. Superlatives',
+            instruction: 'Select the correct option (Comparative or Superlative) from each dropdown menu to complete the sentences:',
+            items: [
+              {
+                before: "1. Walking two hours to school is",
+                after: "taking a school bus.",
+                options: ["slower than", "the slowest"],
+                correct: "slower than",
+                reason: "Compara duas ações com a pista <strong>than</strong> → Comparativo: <strong>slower than</strong> (mais lento do que)."
+              },
+              {
+                before: "2. Finland has one of",
+                after: "education systems in the world.",
+                options: ["better than", "the best"],
+                correct: "the best",
+                reason: "Destaca a Finlândia entre todos os países do mundo (<strong>in the world</strong>) → Superlativo irregular: <strong>the best</strong> (os melhores)."
+              },
+              {
+                before: "3. Trained teachers are",
+                after: "expensive buildings for good learning.",
+                options: ["more useful than", "the most useful"],
+                correct: "more useful than",
+                reason: "Compara dois elementos com a pista <strong>than</strong> → Comparativo: <strong>more useful than</strong> (mais úteis do que)."
+              },
+              {
+                before: "4. War is",
+                after: "obstacle for children in poor countries.",
+                options: ["more dangerous than", "the most dangerous"],
+                correct: "the most dangerous",
+                reason: "Destaca a guerra como o maior obstáculo de todos → Superlativo: <strong>the most dangerous</strong> (o mais perigoso)."
+              },
+              {
+                before: "5. Solar lamps are",
+                after: "candles for studying at night.",
+                options: ["safer than", "the safest"],
+                correct: "safer than",
+                reason: "Compara lâmpadas solares com velas usando <strong>than</strong> → Comparativo: <strong>safer than</strong> (mais seguras do que)."
+              }
+            ]
+          },
+          // Q4: Drag & Drop Adverbs of Manner (6 itens diferentes)
+          {
+            type: 'drag_adverbs',
+            blockTag: 'Adverbs of Manner',
+            blockId: 'adverbs-manner',
+            title: 'QUESTÃO 4 — Drag & Drop: Adverbs of Manner',
+            instruction: 'Drag each Adverb of Manner to the correct sentence slot (or click a placed adverb to remove it):',
+            bank: ["slowly", "happily", "clearly", "simply", "terribly", "basically"],
+            items: [
+              {
+                before: "1. The children smiled",
+                after: "when they received free uniforms.",
+                correct: "happily",
+                reason: "<strong>happily</strong> (felizmente) segue a regra <em>happy → happily</em>."
+              },
+              {
+                before: "2. Please speak",
+                after: "so the beginners can understand every word.",
+                correct: "slowly",
+                reason: "<strong>slowly</strong> (lentamente / devagar) indica como falar."
+              },
+              {
+                before: "3. The international guide explained the rules",
+                after: ".",
+                correct: "clearly",
+                reason: "<strong>clearly</strong> (claramente) mostra como as regras foram explicadas."
+              },
+              {
+                before: "4. Without books, the students performed",
+                after: "on the final exam.",
+                correct: "terribly",
+                reason: "<strong>terribly</strong> (terrivelmente) segue a regra <em>terrible → terribly</em>."
+              },
+              {
+                before: "5. You can answer this question",
+                after: "by reading the first paragraph.",
+                correct: "simply",
+                reason: "<strong>simply</strong> (simplesmente) segue a regra <em>simple → simply</em>."
+              },
+              {
+                before: "6. Both schools have",
+                after: "the same schedule.",
+                correct: "basically",
+                reason: "<strong>basically</strong> (basicamente) segue a regra <em>basic → basically</em>."
+              }
+            ]
+          },
+          // Q5: Matching Simple Past Q&A (pessoas, verbos e respostas diferentes)
+          {
+            type: 'matching_past',
+            blockTag: 'Simple Past & Question Words',
+            blockId: 'simple-past',
+            title: 'QUESTÃO 5 — Match the Questions to the Answers (Simple Past)',
+            instruction: 'Select the matching answer for each Simple Past question:',
+            answersPool: [
+              { id: "A", text: "She walked for two hours every morning." },
+              { id: "B", text: "No, they didn't. They stayed at home." },
+              { id: "C", text: "Local organizations trained the new teachers." },
+              { id: "D", text: "They opened the community school last year." },
+              { id: "E", text: "They gave healthy meals and solar lamps." }
+            ],
+            items: [
+              {
+                question: "1. Who trained the new teachers in Africa?",
+                correctId: "C",
+                reason: "<strong>Who</strong> (Quem) pede pessoas/entidades → <strong>Local organizations trained the new teachers.</strong>"
+              },
+              {
+                question: "2. How did Amina go to her distant school?",
+                correctId: "A",
+                reason: "<strong>How</strong> (Como) pede o modo → <strong>She walked for two hours every morning.</strong>"
+              },
+              {
+                question: "3. What did the programs give to poor students?",
+                correctId: "E",
+                reason: "<strong>What</strong> (O quê) pede coisas → <strong>They gave healthy meals and solar lamps.</strong>"
+              },
+              {
+                question: "4. Did the girls go to school during the war?",
+                correctId: "B",
+                reason: "Pergunta fechada com <strong>Did</strong> → <strong>No, they didn't. They stayed at home.</strong>"
+              },
+              {
+                question: "5. When did they open the community school?",
+                correctId: "D",
+                reason: "<strong>When</strong> (Quando) pede tempo → <strong>They opened the community school last year.</strong>"
+              }
+            ]
+          },
+          // Q6: Order the story (William's last weekend - história e sequência diferentes, embaralhada)
+          {
+            type: 'order_story',
+            blockTag: 'Simple Past (Narrative Order)',
+            blockId: 'simple-past',
+            title: "QUESTÃO 6 — Put William's Last Weekend in Order",
+            instruction: "Drag and drop the sentences (or use the up/down arrows) to put the story of William's last weekend in the correct chronological order (1 to 5):",
+            correctOrder: [
+              "First, on Saturday morning, William cleaned his bedroom and organized his school books.",
+              "Next, he took a bus to the city museum with his younger sister.",
+              "At 2 p.m., they saw an exhibition about schools around the world.",
+              "On Sunday afternoon, William visited his grandmother and cooked dinner for her.",
+              "Before sleeping on Sunday, he wrote a short text in English about his weekend."
+            ],
+            initialShuffled: [
+              "On Sunday afternoon, William visited his grandmother and cooked dinner for her.",
+              "Next, he took a bus to the city museum with his younger sister.",
+              "Before sleeping on Sunday, he wrote a short text in English about his weekend.",
+              "First, on Saturday morning, William cleaned his bedroom and organized his school books.",
+              "At 2 p.m., they saw an exhibition about schools around the world."
+            ],
+            explanation: "A ordem cronológica correta segue a linha do tempo do fim de semana:<br><strong>1. First, on Saturday morning...</strong> (Primeiro, no sábado de manhã, limpou o quarto.)<br><strong>2. Next, he took a bus...</strong> (Em seguida, pegou um ônibus para o museu.)<br><strong>3. At 2 p.m., they saw...</strong> (Às 14h, viram uma exposição.)<br><strong>4. On Sunday afternoon...</strong> (No domingo à tarde, visitou a avó e fez o jantar.)<br><strong>5. Before sleeping on Sunday...</strong> (Antes de dormir no domingo, escreveu um texto em inglês.)"
+          }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 3. CONTROLE DE ESTADO DA APLICAÇÃO
+    // =========================================================================
+    let currentMode = 'menu'; // 'menu' | 'practice' | 'exam'
+    let activeBlockIndex = null;
+    let activeExamKey = null;
+    let currentQuestionIndex = 0;
+
+    // Estado para Blocos de Fixação
+    let practiceAnswers = {};
+    let practiceChecked = {};
+
+    // Estado para Provas
+    let examState = {};
+    let examChecked = {};
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderMainMenu();
+    });
+
+    function goToMenu() {
+      currentMode = 'menu';
+      activeBlockIndex = null;
+      activeExamKey = null;
+      renderMainMenu();
+    }
+
+    // =========================================================================
+    // 4. TELA PRINCIPAL COM BOTÕES CORTINA (ACCORDION)
+    // =========================================================================
+    function renderMainMenu() {
+      document.getElementById('top-nav-bar').classList.add('hidden');
+      const appContent = document.getElementById('app-content');
+
+      let html = `
+        <div class="space-y-3 py-1">
+          <div class="text-center space-y-1.5 pb-2">
+            <span class="inline-block bg-sky-900/60 text-sky-300 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider border border-sky-500/50">
+              Guia de Estudo & Avaliação Bilíngue
+            </span>
+            <h1 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
+              Selecione um Tópico para Estudar
+            </h1>
+            <p class="text-xs text-slate-400 max-w-lg mx-auto">
+              Clique em cada cortina abaixo para abrir o resumo direto ao ponto e praticar com os exercícios de fixação. Ao final, realize as duas provas avaliativas.
+            </p>
+          </div>
+
+          <div class="space-y-2.5">
+      `;
+
+      // Cortinas dos 5 Blocos de Conteúdo
+      studyBlocks.forEach((block, idx) => {
+        html += `
+          <div class="border-2 border-slate-600/90 rounded-2xl bg-slate-900/75 overflow-hidden shadow-md transition-all">
+            <button
+              onclick="toggleCurtain('curtain-block-${idx}', 'arrow-block-${idx}')"
+              class="w-full p-3.5 sm:px-4 text-left flex items-center justify-between gap-3 hover:bg-slate-800/80 transition">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-400">${block.badge} • ${block.questions.length} Questões de Fixação</span>
+                <h2 class="text-sm sm:text-base font-bold text-white mt-0.5">${block.title}</h2>
+                <p class="text-[11px] text-slate-400">${block.subtitle}</p>
+              </div>
+              <span id="arrow-block-${idx}" class="text-sky-400 font-bold text-lg transition-transform duration-200 shrink-0">▼</span>
+            </button>
+
+            <div id="curtain-block-${idx}" class="hidden border-t border-slate-700/90 p-4 bg-slate-900/95 space-y-4 accordion-content">
+              ${block.summaryHtml}
+              <div class="pt-2 border-t border-slate-800 flex justify-center">
+                <button
+                  onclick="startPracticeBlock(${idx})"
+                  class="w-full sm:w-auto bg-gradient-to-r from-sky-500 to-sky-700 hover:from-sky-600 hover:to-sky-800 text-white border-2 border-white font-bold py-2.5 px-6 rounded-full text-xs sm:text-sm transition shadow-lg uppercase tracking-wide">
+                  🚀 Iniciar Exercício de Fixação (${block.questions.length} questões)
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      // Última Cortina: PROVAS
+      html += `
+          <div class="border-2 border-amber-400/80 rounded-2xl bg-slate-900/85 overflow-hidden shadow-lg transition-all mt-4">
+            <button
+              onclick="toggleCurtain('curtain-exams', 'arrow-exams')"
+              class="w-full p-3.5 sm:px-4 text-left flex items-center justify-between gap-3 hover:bg-slate-800/90 transition">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">Avaliação Final • Nota de 0 a 10</span>
+                <h2 class="text-sm sm:text-base font-bold text-white mt-0.5">Provas (Simulados Completos)</h2>
+                <p class="text-[11px] text-slate-300">Clique para escolher entre a Prova 1 e a Prova 2</p>
+              </div>
+              <span id="arrow-exams" class="text-amber-300 font-bold text-lg transition-transform duration-200 shrink-0">▼</span>
+            </button>
+
+            <div id="curtain-exams" class="hidden border-t border-amber-500/40 p-4 bg-slate-950/90 space-y-3 accordion-content">
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Cada prova contém <strong>6 questões completas</strong> (interpretação de texto, ordenação de frases, comparativo/superlativo, advérbios de modo e passado simples) e vale <strong>10,0 pontos</strong>, com diagnóstico de desempenho por bloco ao final.
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                <button
+                  onclick="startExam('prova1')"
+                  class="bg-slate-800 hover:bg-sky-900/60 border-2 border-sky-400 rounded-xl p-3.5 text-left transition shadow group">
+                  <span class="bg-sky-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Avaliação 01</span>
+                  <h3 class="text-sm font-bold text-white group-hover:text-sky-300 mt-1.5">Prova 1</h3>
+                  <p class="text-[11px] text-slate-400 mt-0.5">Texto: Inequality in Education in Brazil</p>
+                  <span class="inline-block mt-2 text-xs font-bold text-sky-400">Iniciar Prova 1 →</span>
+                </button>
+
+                <button
+                  onclick="startExam('prova2')"
+                  class="bg-slate-800 hover:bg-indigo-900/60 border-2 border-indigo-400 rounded-xl p-3.5 text-left transition shadow group">
+                  <span class="bg-indigo-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Avaliação 02</span>
+                  <h3 class="text-sm font-bold text-white group-hover:text-indigo-300 mt-1.5">Prova 2</h3>
+                  <p class="text-[11px] text-slate-400 mt-0.5">Texto: Inequality in Education Around the World</p>
+                  <span class="inline-block mt-2 text-xs font-bold text-indigo-400">Iniciar Prova 2 →</span>
+                </button>
+              </div>
+            </div>
+          </div>
+      `;
+
+      html += `</div></div>`;
+      appContent.innerHTML = html;
+    }
+
+    function toggleCurtain(contentId, arrowId) {
+      const content = document.getElementById(contentId);
+      const arrow = document.getElementById(arrowId);
+      const isHidden = content.classList.contains('hidden');
+
+      if (isHidden) {
+        content.classList.remove('hidden');
+        arrow.style.transform = 'rotate(180deg)';
+      } else {
+        content.classList.add('hidden');
+        arrow.style.transform = 'rotate(0deg)';
+      }
+    }
+
+    // =========================================================================
+    // 5. MODO EXERCÍCIO DE FIXAÇÃO (SEM NOTA DE 0 A 10, FOCO EM TREINO)
+    // =========================================================================
+    function startPracticeBlock(blockIdx) {
+      currentMode = 'practice';
+      activeBlockIndex = blockIdx;
+      currentQuestionIndex = 0;
+      practiceAnswers = {};
+      practiceChecked = {};
+
+      document.getElementById('top-nav-bar').classList.remove('hidden');
+      renderNavBar();
+      renderPracticeQuestion();
+    }
+
+    function renderNavBar() {
+      const navMenu = document.getElementById('question-nav-menu');
+      navMenu.innerHTML = '';
+
+      if (currentMode === 'practice') {
+        const block = studyBlocks[activeBlockIndex];
+        block.questions.forEach((q, idx) => {
+          const btn = document.createElement('button');
+          btn.textContent = idx + 1;
+          let cls = "w-7 h-7 rounded-lg text-xs font-bold transition flex items-center justify-center border shrink-0 ";
+
+          if (idx === currentQuestionIndex) {
+            cls += "bg-sky-600 text-white border-white ring-2 ring-sky-400";
+          } else if (practiceChecked[idx]) {
+            const ok = practiceAnswers[idx] === q.correctIndex;
+            cls += ok ? "bg-emerald-900/80 text-emerald-300 border-emerald-500" : "bg-red-900/80 text-red-300 border-red-500";
+          } else if (practiceAnswers[idx] !== undefined) {
+            cls += "bg-sky-900/80 text-sky-200 border-sky-400";
+          } else {
+            cls += "bg-slate-800 text-slate-300 border-slate-600 hover:bg-slate-700";
+          }
+
+          btn.className = cls;
+          btn.onclick = () => {
+            currentQuestionIndex = idx;
+            renderNavBar();
+            renderPracticeQuestion();
+          };
+          navMenu.appendChild(btn);
+        });
+      } else if (currentMode === 'exam') {
+        const exam = examsData[activeExamKey];
+        exam.questions.forEach((q, idx) => {
+          const btn = document.createElement('button');
+          btn.textContent = `Q${idx + 1}`;
+          let cls = "px-2.5 h-7 rounded-lg text-xs font-bold transition flex items-center justify-center border shrink-0 ";
+
+          if (idx === currentQuestionIndex) {
+            cls += "bg-amber-600 text-white border-white ring-2 ring-amber-300";
+          } else if (examChecked[idx]) {
+            const scoreInfo = evaluateExamQuestion(activeExamKey, idx);
+            if (scoreInfo.earned === scoreInfo.max) {
+              cls += "bg-emerald-900/80 text-emerald-300 border-emerald-500";
+            } else if (scoreInfo.earned > 0) {
+              cls += "bg-amber-900/80 text-amber-200 border-amber-500";
+            } else {
+              cls += "bg-red-900/80 text-red-300 border-red-500";
+            }
+          } else {
+            cls += "bg-slate-800 text-slate-300 border-slate-600 hover:bg-slate-700";
+          }
+
+          btn.className = cls;
+          btn.onclick = () => {
+            currentQuestionIndex = idx;
+            renderNavBar();
+            renderExamQuestion();
+          };
+          navMenu.appendChild(btn);
+        });
+      }
+    }
+
+    function renderPracticeQuestion() {
+      const block = studyBlocks[activeBlockIndex];
+      const q = block.questions[currentQuestionIndex];
+      const isChecked = practiceChecked[currentQuestionIndex] || false;
+      const selected = practiceAnswers[currentQuestionIndex];
+      const optionLabels = ['A', 'B', 'C', 'D'];
+
+      const appContent = document.getElementById('app-content');
+      let html = `
+        <div class="space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-700 pb-2">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase text-sky-400 tracking-wider">${block.badge} • ${block.title}</span>
+              <h2 class="text-sm sm:text-base font-bold text-white">Exercício ${currentQuestionIndex + 1} de ${block.questions.length}</h2>
+            </div>
+            <span class="text-[11px] font-semibold bg-slate-800 text-sky-300 border border-slate-600 px-2.5 py-0.5 rounded-full">Fixação</span>
+          </div>
+
+          <p class="text-xs sm:text-sm font-bold text-white whitespace-pre-line bg-slate-900/75 border-l-4 border-sky-500 p-3 rounded-r-xl leading-relaxed">
+            ${q.prompt}
+          </p>
+
+          <div class="space-y-2.5 pt-1">
+      `;
+
+      q.options.forEach((optText, optIdx) => {
+        let labelColor = "bg-slate-700 text-slate-200";
+        let cardStyle = "border-slate-700 hover:border-sky-400 bg-slate-800/70 hover:bg-slate-700/80";
+
+        if (selected === optIdx) {
+          labelColor = "bg-sky-500 text-white";
+          cardStyle = "border-sky-400 bg-sky-700/60 ring-1 ring-sky-400";
+        }
+
+        if (isChecked) {
+          if (optIdx === q.correctIndex) {
+            labelColor = "bg-emerald-500 text-white";
+            cardStyle = "border-emerald-500 bg-emerald-900/80 ring-1 ring-emerald-400 font-medium";
+          } else if (selected === optIdx && optIdx !== q.correctIndex) {
+            labelColor = "bg-red-500 text-white";
+            cardStyle = "border-red-500 bg-red-900/80";
+          } else {
+            cardStyle = "border-slate-700 opacity-50 bg-slate-800/50";
+          }
+        }
+
+        html += `
+          <button
+            onclick="selectPracticeOption(${optIdx})"
+            ${isChecked ? 'disabled' : ''}
+            class="w-full text-left p-3 rounded-xl border-2 transition flex items-start gap-3 shadow-sm ${cardStyle}">
+            <span class="w-6 h-6 rounded-md font-bold text-xs flex items-center justify-center shrink-0 ${labelColor}">
+              ${optionLabels[optIdx]}
+            </span>
+            <span class="text-xs sm:text-sm text-slate-100 pt-0.5 leading-snug">
+              ${optText}
+            </span>
+          </button>
+        `;
+      });
+
+      html += `</div>`;
+
+      if (isChecked) {
+        const isCorrect = selected === q.correctIndex;
+        html += `
+          <div class="mt-3 p-3.5 sm:p-4 rounded-xl border-2 ${isCorrect ? 'bg-emerald-950/90 border-emerald-500 text-emerald-100' : 'bg-red-950/90 border-red-500 text-red-100'} shadow-md">
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="text-base">${isCorrect ? '✅' : '❌'}</span>
+              <h3 class="font-bold text-xs sm:text-sm uppercase">
+                ${isCorrect ? 'Correto!' : 'Incorreto! Veja a explicação:'}
+              </h3>
+            </div>
+            <div class="text-xs sm:text-sm leading-relaxed border-t border-white/15 pt-2">
+              ${q.explanation}
+            </div>
+          </div>
+        `;
+      }
+
+      html += `
+        <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-700 mt-4">
+          <button
+            onclick="prevPractice()"
+            ${currentQuestionIndex === 0 ? 'disabled' : ''}
+            class="bg-slate-700 hover:bg-slate-600 disabled:opacity-40 text-white border border-slate-500 font-bold py-2 px-4 rounded-full text-xs transition shadow">
+            ◄ Previous
+          </button>
+
+          <button
+            onclick="checkPractice()"
+            ${selected === undefined || isChecked ? 'disabled' : ''}
+            class="bg-gradient-to-r from-sky-500 to-sky-700 hover:from-sky-600 hover:to-sky-800 disabled:opacity-40 text-white border-2 border-white font-bold py-2 px-6 rounded-full text-xs transition shadow-lg uppercase">
+            Check
+          </button>
+
+          ${currentQuestionIndex < block.questions.length - 1 ? `
+            <button
+              onclick="nextPractice()"
+              class="bg-slate-700 hover:bg-slate-600 text-white border border-slate-500 font-bold py-2 px-4 rounded-full text-xs transition shadow">
+              Next ►
+            </button>
+          ` : `
+            <button
+              onclick="finishPracticeBlock()"
+              class="bg-emerald-600 hover:bg-emerald-700 text-white border-2 border-white font-bold py-2 px-4 rounded-full text-xs transition shadow uppercase">
+              Concluir Bloco
+            </button>
+          `}
+        </div>
+      `;
+
+      appContent.innerHTML = html;
+      appContent.scrollTop = 0;
+    }
+
+    function selectPracticeOption(optIdx) {
+      if (practiceChecked[currentQuestionIndex]) return;
+      practiceAnswers[currentQuestionIndex] = optIdx;
+      renderNavBar();
+      renderPracticeQuestion();
+    }
+
+    function checkPractice() {
+      if (practiceAnswers[currentQuestionIndex] === undefined) return;
+      practiceChecked[currentQuestionIndex] = true;
+      renderNavBar();
+      renderPracticeQuestion();
+    }
+
+    function prevPractice() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        renderNavBar();
+        renderPracticeQuestion();
+      }
+    }
+
+    function nextPractice() {
+      const block = studyBlocks[activeBlockIndex];
+      if (currentQuestionIndex < block.questions.length - 1) {
+        currentQuestionIndex++;
+        renderNavBar();
+        renderPracticeQuestion();
+      }
+    }
+
+    function finishPracticeBlock() {
+      const block = studyBlocks[activeBlockIndex];
+      const appContent = document.getElementById('app-content');
+      appContent.innerHTML = `
+        <div class="text-center py-6 space-y-4">
+          <div class="text-4xl">🎯</div>
+          <h2 class="text-lg sm:text-xl font-bold text-white">Treino Concluído: ${block.title}</h2>
+          <p class="text-xs sm:text-sm text-slate-300 max-w-md mx-auto leading-relaxed">
+            Você finalizou os exercícios de fixação deste bloco! Volte ao menu principal para estudar o próximo assunto ou seguir para as provas avaliativas.
+          </p>
+          <div class="flex flex-col sm:flex-row justify-center gap-2.5 pt-2">
+            <button onclick="startPracticeBlock(${activeBlockIndex})" class="bg-slate-700 hover:bg-slate-600 text-white border border-slate-500 font-bold py-2 px-5 rounded-full text-xs transition">
+              🔄 Praticar Novamente
+            </button>
+            <button onclick="goToMenu()" class="bg-gradient-to-r from-sky-500 to-sky-700 hover:from-sky-600 hover:to-sky-800 text-white border-2 border-white font-bold py-2 px-5 rounded-full text-xs transition">
+              🏠 Voltar às Cortinas de Estudo
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. MODO PROVA AVALIATIVA (6 QUESTÕES INTERATIVAS + NOTA DE 0 A 10)
+    // =========================================================================
+    function startExam(examKey) {
+      currentMode = 'exam';
+      activeExamKey = examKey;
+      currentQuestionIndex = 0;
+      examChecked = {};
+
+      const exam = examsData[examKey];
+      examState = {
+        0: {}, // Q1 true/false: { itemIdx: true/false }
+        1: exam.questions[1].items.map(() => []), // Q2 unscramble: array of selected words per sentence
+        2: {}, // Q3 dropdowns: { itemIdx: selectedString }
+        3: {}, // Q4 drag adverbs: { itemIdx: wordString }
+        4: {}, // Q5 matching: { itemIdx: answerId }
+        5: [...exam.questions[5].initialShuffled] // Q6 story order
+      };
+
+      document.getElementById('top-nav-bar').classList.remove('hidden');
+      renderNavBar();
+      renderExamQuestion();
+    }
+
+    function renderExamQuestion() {
+      const exam = examsData[activeExamKey];
+      const q = exam.questions[currentQuestionIndex];
+      const isChecked = examChecked[currentQuestionIndex] || false;
+      const appContent = document.getElementById('app-content');
+
+      let html = `
+        <div class="space-y-3.5">
+          <!-- Cabeçalho da Prova -->
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-2">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase text-amber-400 tracking-wider">${exam.title}</span>
+              <h2 class="text-sm sm:text-base font-bold text-white">${q.title} (${currentQuestionIndex + 1} de ${exam.questions.length})</h2>
+            </div>
+            <span class="text-[11px] font-semibold bg-slate-800 text-amber-300 border border-amber-500/50 px-2.5 py-0.5 rounded-full">${q.blockTag}</span>
+          </div>
+      `;
+
+      // Exibir o Texto Base na Questão 1 (e botão recolhível nas demais se quiser consultar)
+      if (currentQuestionIndex === 0) {
+        html += `
+          <div class="bg-slate-950/85 border-2 border-sky-500/60 p-3.5 sm:p-4 rounded-xl space-y-2.5 shadow-inner">
+            <h3 class="text-xs sm:text-sm font-bold text-sky-300 uppercase tracking-wide text-center border-b border-slate-800 pb-1.5">
+              ${exam.textTitle}
+            </h3>
+            ${exam.paragraphs.map(p => `<p class="text-xs sm:text-[13px] text-slate-200 exam-paragraph">${p}</p>`).join('')}
+          </div>
+        `;
+      }
+
+      // Enunciado da Questão
+      html += `
+        <p class="text-xs sm:text-sm font-bold text-white bg-slate-900/75 border-l-4 border-amber-400 p-2.5 sm:p-3 rounded-r-xl">
+          ${q.instruction}
+        </p>
+      `;
+
+      // Renderização específica por tipo de questão
+      if (q.type === 'true_false') {
+        html += renderExamQ1TrueFalse(q, isChecked);
+      } else if (q.type === 'unscramble') {
+        html += renderExamQ2Unscramble(q, isChecked);
+      } else if (q.type === 'dropdown_comp') {
+        html += renderExamQ3Dropdown(q, isChecked);
+      } else if (q.type === 'drag_adverbs') {
+        html += renderExamQ4DragAdverbs(q, isChecked);
+      } else if (q.type === 'matching_past') {
+        html += renderExamQ5Matching(q, isChecked);
+      } else if (q.type === 'order_story') {
+        html += renderExamQ6OrderStory(q, isChecked);
+      }
+
+      // Botões Previous, Check e Next
+      html += `
+        <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-700 mt-4">
+          <button
+            onclick="prevExamQ()"
+            ${currentQuestionIndex === 0 ? 'disabled' : ''}
+            class="bg-slate-700 hover:bg-slate-600 disabled:opacity-40 text-white border border-slate-500 font-bold py-2 px-4 rounded-full text-xs transition shadow">
+            ◄ Previous
+          </button>
+
+          <button
+            onclick="checkExamQ()"
+            ${isChecked ? 'disabled' : ''}
+            class="bg-gradient-to-r from-amber-500 to-amber-700 hover:from-amber-600 hover:to-amber-800 disabled:opacity-40 text-white border-2 border-white font-bold py-2 px-6 rounded-full text-xs transition shadow-lg uppercase">
+            Check
+          </button>
+
+          ${currentQuestionIndex < exam.questions.length - 1 ? `
+            <button
+              onclick="nextExamQ()"
+              class="bg-slate-700 hover:bg-slate-600 text-white border border-slate-500 font-bold py-2 px-4 rounded-full text-xs transition shadow">
+              Next ►
+            </button>
+          ` : `
+            <button
+              onclick="finishExamAndShowReport()"
+              class="bg-emerald-600 hover:bg-emerald-700 text-white border-2 border-white font-bold py-2 px-4 rounded-full text-xs transition shadow uppercase">
+              Finalizar Prova
+            </button>
+          `}
+        </div>
+      `;
+
+      appContent.innerHTML = html;
+      appContent.scrollTop = 0;
+    }
+
+    // --- Q1: True or False (6 itens) ---
+    function renderExamQ1TrueFalse(q, isChecked) {
+      const state = examState[0];
+      let html = `<div class="space-y-2.5">`;
+
+      q.items.forEach((item, idx) => {
+        const val = state[idx];
+        let rowBg = "bg-slate-800/70 border-slate-700";
+        if (isChecked) {
+          rowBg = val === item.correct ? "bg-emerald-950/60 border-emerald-500" : "bg-red-950/60 border-red-500";
+        }
+
+        html += `
+          <div class="p-3 rounded-xl border ${rowBg} space-y-2">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <p class="text-xs sm:text-sm text-slate-100 font-medium">${item.statement}</p>
+              <div class="flex items-center gap-2 shrink-0">
+                <button
+                  onclick="setQ1TF(${idx}, true)"
+                  ${isChecked ? 'disabled' : ''}
+                  class="px-3 py-1 rounded-lg text-xs font-bold border transition ${val === true ? 'bg-sky-600 text-white border-white' : 'bg-slate-900 text-slate-300 border-slate-600 hover:border-sky-400'}">
+                  TRUE
+                </button>
+                <button
+                  onclick="setQ1TF(${idx}, false)"
+                  ${isChecked ? 'disabled' : ''}
+                  class="px-3 py-1 rounded-lg text-xs font-bold border transition ${val === false ? 'bg-sky-600 text-white border-white' : 'bg-slate-900 text-slate-300 border-slate-600 hover:border-sky-400'}">
+                  FALSE
+                </button>
+              </div>
+            </div>
+            ${isChecked ? `
+              <p class="text-xs pt-1.5 border-t border-white/10 ${val === item.correct ? 'text-emerald-300' : 'text-red-300'}">
+                ${val === item.correct ? '✅' : '❌'} ${item.reason}
+              </p>
+            ` : ''}
+          </div>
+        `;
+      });
+
+      html += `</div>`;
+      return html;
+    }
+
+    function setQ1TF(idx, boolVal) {
+      if (examChecked[0]) return;
+      examState[0][idx] = boolVal;
+      renderExamQuestion();
+    }
+
+    // --- Q2: Unscramble the words (botões clicáveis removíveis) ---
+    function renderExamQ2Unscramble(q, isChecked) {
+      const state = examState[1];
+      let html = `<div class="space-y-3.5">`;
+
+      q.items.forEach((item, sIdx) => {
+        const chosenIndices = state[sIdx] || [];
+        const formedSentence = chosenIndices.map(wIdx => item.scrambled[wIdx]).join(' ');
+        const targetSentence = item.words.join(' ');
+        const isCorrect = formedSentence === targetSentence;
+
+        let boxBorder = "border-slate-700 bg-slate-800/70";
+        if (isChecked) {
+          boxBorder = isCorrect ? "border-emerald-500 bg-emerald-950/60" : "border-red-500 bg-red-950/60";
+        }
+
+        html += `
+          <div class="p-3.5 rounded-xl border ${boxBorder} space-y-2.5">
+            <p class="text-xs text-sky-300 font-semibold">${sIdx + 1}. ${item.hint}</p>
+
+            <!-- Área da frase montada (clique na palavra para remover) -->
+            <div class="min-h-[42px] p-2 rounded-lg bg-slate-950/90 border border-dashed border-sky-500/60 flex flex-wrap items-center gap-1.5">
+              ${chosenIndices.length === 0 ? `<span class="text-[11px] text-slate-500 italic">Clique nas palavras abaixo para montar a frase...</span>` : ''}
+              ${chosenIndices.map((wIdx, pos) => `
+                <button
+                  onclick="removeUnscrambleWord(${sIdx}, ${pos})"
+                  ${isChecked ? 'disabled' : ''}
+                  title="Clique para remover"
+                  class="bg-sky-600 hover:bg-red-600 text-white text-xs font-bold px-2.5 py-1 rounded-md shadow transition">
+                  ${item.scrambled[wIdx]} ✕
+                </button>
+              `).join('')}
+            </div>
+
+            <!-- Banco de palavras embaralhadas -->
+            <div class="flex flex-wrap gap-1.5">
+              ${item.scrambled.map((word, wIdx) => {
+                const alreadyUsed = chosenIndices.includes(wIdx);
+                return `
+                  <button
+                    onclick="addUnscrambleWord(${sIdx}, ${wIdx})"
+                    ${isChecked || alreadyUsed ? 'disabled' : ''}
+                    class="px-2.5 py-1 rounded-md text-xs font-bold border transition ${alreadyUsed ? 'bg-slate-900 text-slate-600 border-slate-800 opacity-40 cursor-not-allowed' : 'bg-slate-700 hover:bg-sky-700 text-white border-slate-500'}">
+                    ${word}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            ${isChecked ? `
+              <p class="text-xs pt-1.5 border-t border-white/10 ${isCorrect ? 'text-emerald-300' : 'text-red-300'}">
+                ${isCorrect ? '✅ Frase correta!' : `❌ Ordem correta: <strong>${targetSentence}</strong>`}
+              </p>
+            ` : ''}
+          </div>
+        `;
+      });
+
+      html += `</div>`;
+      return html;
+    }
+
+    function addUnscrambleWord(sIdx, wIdx) {
+      if (examChecked[1]) return;
+      if (!examState[1][sIdx].includes(wIdx)) {
+        examState[1][sIdx].push(wIdx);
+        renderExamQuestion();
+      }
+    }
+
+    function removeUnscrambleWord(sIdx, pos) {
+      if (examChecked[1]) return;
+      examState[1][sIdx].splice(pos, 1);
+      renderExamQuestion();
+    }
+
+    // --- Q3: Dropdown Comparativo vs Superlativo (5 itens) ---
+    function renderExamQ3Dropdown(q, isChecked) {
+      const state = examState[2];
+      let html = `<div class="space-y-2.5">`;
+
+      q.items.forEach((item, idx) => {
+        const val = state[idx] || '';
+        const isCorrect = val === item.correct;
+        let rowStyle = "bg-slate-800/70 border-slate-700";
+        if (isChecked) {
+          rowStyle = isCorrect ? "bg-emerald-950/60 border-emerald-500" : "bg-red-950/60 border-red-500";
+        }
+
+        html += `
+          <div class="p-3 rounded-xl border ${rowStyle} space-y-2">
+            <div class="text-xs sm:text-sm text-slate-100 leading-relaxed">
+              <span>${item.before}</span>
+              <select
+                onchange="setQ3Dropdown(${idx}, this.value)"
+                ${isChecked ? 'disabled' : ''}
+                class="mx-1.5 bg-slate-950 text-sky-300 font-bold border border-sky-500 rounded-lg px-2.5 py-1 text-xs focus:outline-none">
+                <option value="">-- escolha --</option>
+                ${item.options.map(opt => `<option value="${opt}" ${val === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+              </select>
+              <span>${item.after}</span>
+            </div>
+            ${isChecked ? `
+              <p class="text-xs pt-1.5 border-t border-white/10 ${isCorrect ? 'text-emerald-300' : 'text-red-300'}">
+                ${isCorrect ? '✅' : `❌ Resposta certa: <strong>${item.correct}</strong> —`} ${item.reason}
+              </p>
+            ` : ''}
+          </div>
+        `;
+      });
+
+      html += `</div>`;
+      return html;
+    }
+
+    function setQ3Dropdown(idx, val) {
+      if (examChecked[2]) return;
+      examState[2][idx] = val;
+    }
+
+    // --- Q4: Drag & Drop Adverbs of Manner (6 itens) ---
+    function renderExamQ4DragAdverbs(q, isChecked) {
+      const state = examState[3];
+      const usedWords = Object.values(state).filter(Boolean);
+
+      let html = `
+        <div class="space-y-3">
+          <!-- Banco de Advérbios Arrastáveis -->
+          <div class="bg-slate-950/85 border border-sky-500/60 p-3 rounded-xl">
+            <p class="text-[11px] font-bold text-sky-300 uppercase mb-2">Banco de Advérbios (Arraste para a frase ou clique na palavra colocada para remover):</p>
+            <div class="flex flex-wrap gap-2">
+              ${q.bank.map(word => {
+                const isUsed = usedWords.includes(word);
+                return `
+                  <span
+                    draggable="${!isChecked && !isUsed}"
+                    ondragstart="handleAdverbDragStart(event, '${word}')"
+                    class="drag-chip px-3 py-1.5 rounded-lg text-xs font-bold border transition ${isUsed ? 'bg-slate-900 text-slate-600 border-slate-800 opacity-40 cursor-not-allowed' : 'bg-sky-700 hover:bg-sky-600 text-white border-sky-400 shadow'}">
+                    ${word}
+                  </span>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+      `;
+
+      q.items.forEach((item, idx) => {
+        const placed = state[idx] || '';
+        const isCorrect = placed === item.correct;
+        let rowBg = "bg-slate-800/70 border-slate-700";
+        if (isChecked) {
+          rowBg = isCorrect ? "bg-emerald-950/60 border-emerald-500" : "bg-red-950/60 border-red-500";
+        }
+
+        html += `
+          <div class="p-3 rounded-xl border ${rowBg} space-y-2">
+            <div class="text-xs sm:text-sm text-slate-100 flex flex-wrap items-center gap-1.5">
+              <span>${item.before}</span>
+              <span
+                ondragover="handleAdverbDragOver(event)"
+                ondragleave="handleAdverbDragLeave(event)"
+                ondrop="handleAdverbDrop(event, ${idx})"
+                onclick="removePlacedAdverb(${idx})"
+                title="${placed ? 'Clique para remover' : 'Arraste o advérbio aqui'}"
+                class="drop-slot inline-flex items-center justify-center min-w-[105px] px-2.5 py-1 rounded-lg border-2 border-dashed ${placed ? 'bg-sky-600 text-white border-white font-bold cursor-pointer' : 'bg-slate-950/80 text-slate-500 border-slate-600 text-[11px]'}">
+                ${placed || 'solte aqui'}
+              </span>
+              <span>${item.after}</span>
+            </div>
+            ${isChecked ? `
+              <p class="text-xs pt-1.5 border-t border-white/10 ${isCorrect ? 'text-emerald-300' : 'text-red-300'}">
+                ${isCorrect ? '✅' : `❌ Correto: <strong>${item.correct}</strong> —`} ${item.reason}
+              </p>
+            ` : ''}
+          </div>
+        `;
+      });
+
+      html += `</div></div>`;
+      return html;
+    }
+
+    function handleAdverbDragStart(ev, word) {
+      ev.dataTransfer.setData('text/plain', word);
+    }
+
+    function handleAdverbDragOver(ev) {
+      ev.preventDefault();
+      ev.currentTarget.classList.add('drag-over');
+    }
+
+    function handleAdverbDragLeave(ev) {
+      ev.currentTarget.classList.remove('drag-over');
+    }
+
+    function handleAdverbDrop(ev, idx) {
+      ev.preventDefault();
+      ev.currentTarget.classList.remove('drag-over');
+      if (examChecked[3]) return;
+      const word = ev.dataTransfer.getData('text/plain');
+      if (word) {
+        examState[3][idx] = word;
+        renderExamQuestion();
+      }
+    }
+
+    function removePlacedAdverb(idx) {
+      if (examChecked[3]) return;
+      if (examState[3][idx]) {
+        delete examState[3][idx];
+        renderExamQuestion();
+      }
+    }
+
+    // --- Q5: Matching Simple Past Q&A (5 itens) ---
+    function renderExamQ5Matching(q, isChecked) {
+      const state = examState[4];
+      let html = `
+        <div class="space-y-3">
+          <div class="bg-slate-950/80 border border-slate-700 p-3 rounded-xl space-y-1">
+            <p class="text-[11px] font-bold text-sky-300 uppercase mb-1">Quadro de Respostas Disponíveis:</p>
+            ${q.answersPool.map(ans => `
+              <p class="text-xs text-slate-200"><strong class="text-amber-300">(${ans.id})</strong> ${ans.text}</p>
+            `).join('')}
+          </div>
+
+          <div class="space-y-2.5">
+      `;
+
+      q.items.forEach((item, idx) => {
+        const val = state[idx] || '';
+        const isCorrect = val === item.correctId;
+        let rowBg = "bg-slate-800/70 border-slate-700";
+        if (isChecked) {
+          rowBg = isCorrect ? "bg-emerald-950/60 border-emerald-500" : "bg-red-950/60 border-red-500";
+        }
+
+        html += `
+          <div class="p-3 rounded-xl border ${rowBg} space-y-2">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <p class="text-xs sm:text-sm font-bold text-white">${item.question}</p>
+              <select
+                onchange="setQ5Match(${idx}, this.value)"
+                ${isChecked ? 'disabled' : ''}
+                class="bg-slate-950 text-amber-300 font-bold border border-amber-500/70 rounded-lg px-2.5 py-1 text-xs shrink-0">
+                <option value="">-- letra --</option>
+                ${q.answersPool.map(a => `<option value="${a.id}" ${val === a.id ? 'selected' : ''}>Resposta (${a.id})</option>`).join('')}
+              </select>
+            </div>
+            ${isChecked ? `
+              <p class="text-xs pt-1.5 border-t border-white/10 ${isCorrect ? 'text-emerald-300' : 'text-red-300'}">
+                ${isCorrect ? '✅' : `❌ Gabarito: <strong>(${item.correctId})</strong> —`} ${item.reason}
+              </p>
+            ` : ''}
+          </div>
+        `;
+      });
+
+      html += `</div></div>`;
+      return html;
+    }
+
+    function setQ5Match(idx, val) {
+      if (examChecked[4]) return;
+      examState[4][idx] = val;
+    }
+
+    // --- Q6: Order Story (William's last weekend - drag or move up/down) ---
+    function renderExamQ6OrderStory(q, isChecked) {
+      const currentList = examState[5];
+      let html = `<div class="space-y-2">`;
+
+      currentList.forEach((sentence, idx) => {
+        const isRightPos = sentence === q.correctOrder[idx];
+        let cardCls = "bg-slate-800/80 border-slate-600";
+        if (isChecked) {
+          cardCls = isRightPos ? "bg-emerald-950/70 border-emerald-500" : "bg-red-950/70 border-red-500";
+        }
+
+        html += `
+          <div
+            draggable="${!isChecked}"
+            ondragstart="handleStoryDragStart(event, ${idx})"
+            ondragover="handleStoryDragOver(event)"
+            ondrop="handleStoryDrop(event, ${idx})"
+            class="drag-chip p-3 rounded-xl border-2 ${cardCls} flex items-center justify-between gap-2.5 shadow-sm">
+            <div class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-amber-600 text-white font-bold text-xs flex items-center justify-center shrink-0">
+                ${idx + 1}
+              </span>
+              <span class="text-xs sm:text-sm text-slate-100 leading-snug">${sentence}</span>
+            </div>
+
+            ${!isChecked ? `
+              <div class="flex flex-col gap-1 shrink-0">
+                <button onclick="moveStoryItem(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="px-2 py-0.5 bg-slate-700 hover:bg-sky-600 disabled:opacity-30 rounded text-[10px] font-bold text-white">▲</button>
+                <button onclick="moveStoryItem(${idx}, 1)" ${idx === currentList.length - 1 ? 'disabled' : ''} class="px-2 py-0.5 bg-slate-700 hover:bg-sky-600 disabled:opacity-30 rounded text-[10px] font-bold text-white">▼</button>
+              </div>
+            ` : `
+              <span class="text-sm shrink-0">${isRightPos ? '✅' : '❌'}</span>
+            `}
+          </div>
+        `;
+      });
+
+      html += `</div>`;
+
+      if (isChecked) {
+        html += `
+          <div class="mt-3 p-3.5 rounded-xl border-2 border-sky-500 bg-slate-950/90 text-xs sm:text-sm text-slate-200 leading-relaxed">
+            <p class="font-bold text-sky-300 uppercase mb-1">Explicação da Ordem Cronológica:</p>
+            ${q.explanation}
+          </div>
+        `;
+      }
+
+      return html;
+    }
+
+    let draggedStoryIndex = null;
+    function handleStoryDragStart(ev, idx) {
+      draggedStoryIndex = idx;
+    }
+    function handleStoryDragOver(ev) {
+      ev.preventDefault();
+    }
+    function handleStoryDrop(ev, targetIdx) {
+      ev.preventDefault();
+      if (examChecked[5] || draggedStoryIndex === null || draggedStoryIndex === targetIdx) return;
+      const list = examState[5];
+      const [moved] = list.splice(draggedStoryIndex, 1);
+      list.splice(targetIdx, 0, moved);
+      draggedStoryIndex = null;
+      renderExamQuestion();
+    }
+    function moveStoryItem(idx, dir) {
+      if (examChecked[5]) return;
+      const list = examState[5];
+      const target = idx + dir;
+      if (target < 0 || target >= list.length) return;
+      [list[idx], list[target]] = [list[target], list[idx]];
+      renderExamQuestion();
+    }
+
+    // =========================================================================
+    // 7. VERIFICAÇÃO E CÁLCULO DE NOTA DA PROVA (VALENDO 10.0)
+    // =========================================================================
+    function checkExamQ() {
+      examChecked[currentQuestionIndex] = true;
+      renderNavBar();
+      renderExamQuestion();
+    }
+
+    function prevExamQ() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        renderNavBar();
+        renderExamQuestion();
+      }
+    }
+
+    function nextExamQ() {
+      const exam = examsData[activeExamKey];
+      if (currentQuestionIndex < exam.questions.length - 1) {
+        currentQuestionIndex++;
+        renderNavBar();
+        renderExamQuestion();
+      }
+    }
+
+    function evaluateExamQuestion(examKey, qIdx) {
+      const exam = examsData[examKey];
+      const q = exam.questions[qIdx];
+      let earned = 0;
+      let max = 0;
+
+      if (q.type === 'true_false') {
+        max = q.items.length; // 6
+        q.items.forEach((item, i) => {
+          if (examState[0][i] === item.correct) earned++;
+        });
+      } else if (q.type === 'unscramble') {
+        max = q.items.length; // 3
+        q.items.forEach((item, i) => {
+          const formed = (examState[1][i] || []).map(wIdx => item.scrambled[wIdx]).join(' ');
+          if (formed === item.words.join(' ')) earned++;
+        });
+      } else if (q.type === 'dropdown_comp') {
+        max = q.items.length; // 5
+        q.items.forEach((item, i) => {
+          if (examState[2][i] === item.correct) earned++;
+        });
+      } else if (q.type === 'drag_adverbs') {
+        max = q.items.length; // 6
+        q.items.forEach((item, i) => {
+          if (examState[3][i] === item.correct) earned++;
+        });
+      } else if (q.type === 'matching_past') {
+        max = q.items.length; // 5
+        q.items.forEach((item, i) => {
+          if (examState[4][i] === item.correctId) earned++;
+        });
+      } else if (q.type === 'order_story') {
+        max = q.correctOrder.length; // 5
+        q.correctOrder.forEach((sent, i) => {
+          if (examState[5][i] === sent) earned++;
+        });
+      }
+
+      return { earned, max, blockTag: q.blockTag, blockId: q.blockId, title: q.title };
+    }
+
+    function finishExamAndShowReport() {
+      const exam = examsData[activeExamKey];
+      let totalEarned = 0;
+      let totalMax = 0;
+
+      const blockStats = {};
+      const questionBreakdown = [];
+
+      exam.questions.forEach((q, idx) => {
+        const res = evaluateExamQuestion(activeExamKey, idx);
+        totalEarned += res.earned;
+        totalMax += res.max;
+        questionBreakdown.push(res);
+
+        if (!blockStats[res.blockTag]) {
+          blockStats[res.blockTag] = { earned: 0, max: 0, blockId: res.blockId };
+        }
+        blockStats[res.blockTag].earned += res.earned;
+        blockStats[res.blockTag].max += res.max;
+      });
+
+      const totalErrors = totalMax - totalEarned;
+      const pctCorrect = ((totalEarned / totalMax) * 100).toFixed(1);
+      const pctError = ((totalErrors / totalMax) * 100).toFixed(1);
+      const finalGrade = ((totalEarned / totalMax) * 10).toFixed(1);
+
+      // Identifica blocos com quantidade significativa de erros (acerto < 70%)
+      const blocksToReview = [];
+      Object.entries(blockStats).forEach(([tag, st]) => {
+        const acc = (st.earned / st.max) * 100;
+        if (acc < 70) {
+          blocksToReview.push({ tag, acc: acc.toFixed(0), errors: st.max - st.earned, max: st.max });
+        }
+      });
+
+      const appContent = document.getElementById('app-content');
+      let html = `
+        <div class="space-y-4 text-center py-1">
+          <div class="bg-slate-800/80 border border-amber-500/60 rounded-2xl p-3 shadow-sm">
+            <span class="text-[10px] font-extrabold uppercase text-amber-400 tracking-wider">${exam.subtitle}</span>
+            <h2 class="text-base sm:text-lg font-bold text-white mt-0.5">${exam.title}</h2>
+          </div>
+
+          <!-- Nota Final de 0 a 10 -->
+          <div class="bg-slate-900/95 text-white rounded-2xl p-4 shadow-xl border-2 border-amber-400 flex flex-col items-center justify-center">
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Nota Final da Prova</span>
+            <div class="text-4xl sm:text-5xl font-black text-amber-400 my-1">${finalGrade} <span class="text-base text-slate-400 font-normal">/ 10.0</span></div>
+            <p class="text-xs text-slate-300">Total de Itens Avaliados: <strong>${totalMax}</strong></p>
+          </div>
+
+          <!-- Acertos e Erros Gerais -->
+          <div class="grid grid-cols-2 gap-3 max-w-md mx-auto">
+            <div class="bg-emerald-950/75 border-2 border-emerald-500 p-3 rounded-xl">
+              <span class="text-xl font-black text-emerald-400">${totalEarned} / ${totalMax}</span>
+              <p class="text-[11px] font-bold text-emerald-200 uppercase mt-0.5">Acertos Gerais (${pctCorrect}%)</p>
+            </div>
+            <div class="bg-red-950/75 border-2 border-red-500 p-3 rounded-xl">
+              <span class="text-xl font-black text-red-400">${totalErrors} / ${totalMax}</span>
+              <p class="text-[11px] font-bold text-red-200 uppercase mt-0.5">Erros Gerais (${pctError}%)</p>
+            </div>
+          </div>
+
+          <!-- Recomendação de Revisão (se houver erros significativos) -->
+          ${blocksToReview.length > 0 ? `
+            <div class="text-left bg-red-950/60 border-2 border-red-400 rounded-2xl p-3.5 space-y-1.5">
+              <h3 class="text-xs sm:text-sm font-bold text-red-300 uppercase flex items-center gap-1.5">
+                ⚠️ Atenção — Blocos Recomendados para Revisão:
+              </h3>
+              <p class="text-xs text-slate-200">
+                Você teve uma quantidade significativa de erros nos seguintes conteúdos. Volte ao menu inicial e revise as cortinas correspondentes:
+              </p>
+              <ul class="space-y-1 pt-1 text-xs text-red-200 font-semibold">
+                ${blocksToReview.map(b => `<li>• <strong>${b.tag}</strong> — ${b.errors} erro(s) de ${b.max} itens (Aproveitamento: ${b.acc}%)</li>`).join('')}
+              </ul>
+            </div>
+          ` : `
+            <div class="bg-emerald-950/60 border-2 border-emerald-400 rounded-2xl p-3 text-xs sm:text-sm text-emerald-200 font-semibold">
+              🎉 Excelente desempenho! Você atingiu bom domínio em todos os blocos avaliados.
+            </div>
+          `}
+
+          <!-- Desempenho Detalhado por Bloco / Conteúdo -->
+          <div class="text-left border-t border-slate-700 pt-3 space-y-2">
+            <h3 class="font-bold text-xs sm:text-sm text-white uppercase border-b border-slate-700 pb-1">
+              Desempenho por Bloco de Conteúdo
+            </h3>
+            ${Object.entries(blockStats).map(([tag, st]) => {
+              const errors = st.max - st.earned;
+              const okPct = ((st.earned / st.max) * 100).toFixed(0);
+              const errPct = ((errors / st.max) * 100).toFixed(0);
+              return `
+                <div class="p-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                  <span class="font-bold text-sky-300">${tag}</span>
+                  <div class="flex items-center gap-3 text-[11px]">
+                    <span class="text-emerald-400 font-bold">✅ Acertos: ${st.earned}/${st.max} (${okPct}%)</span>
+                    <span class="text-red-400 font-bold">❌ Erros: ${errors}/${st.max} (${errPct}%)</span>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Botões Finais -->
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-3 border-t border-slate-700">
+            <button onclick="startExam('${activeExamKey}')" class="w-full sm:w-auto bg-gradient-to-r from-amber-500 to-amber-700 hover:from-amber-600 hover:to-amber-800 text-white border-2 border-white font-bold py-2 px-5 rounded-full text-xs transition shadow">
+              🔄 Refazer Esta Prova
+            </button>
+            <button onclick="goToMenu()" class="w-full sm:w-auto bg-slate-700 hover:bg-slate-600 text-white border border-slate-500 font-bold py-2 px-5 rounded-full text-xs transition shadow">
+              🏠 Voltar ao Menu Principal
+            </button>
+          </div>
+        </div>
+      `;
+
+      appContent.innerHTML = html;
+      appContent.scrollTop = 0;
+    }
+  </script>
+</body>
+</html>
