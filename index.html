@@ -203,7 +203,6 @@
           </div>
         `,
         questions: [
-          // 5 de Pergunta -> Resposta correta
           {
             prompt: "Read the question and choose the correct answer:\n\"Where do the students study every morning?\"",
             options: [
@@ -259,7 +258,6 @@
             correctIndex: 0,
             explanation: "A alternativa correta é a <strong>A</strong>.<br><br><strong>Análise da pergunta:</strong> <strong>How many computers are there in the classroom?</strong> (Quantos computadores há na sala de aula?). A expressão <strong>How many</strong> (Quantos/Quantas) pede um <strong>número</strong>.<br><br><strong>Tradução das opções:</strong><br>• <strong>A:</strong> <strong>There are twenty computers.</strong> (Há vinte computadores.) — <strong>CORRETO</strong> (informa a quantidade exata).<br>• <strong>B:</strong> <strong>They are on the big table.</strong> (Eles estão na mesa grande.) — <strong>Incorreto</strong> (lugar).<br>• <strong>C:</strong> <strong>The computers are very fast.</strong> (Os computadores são muito rápidos.) — <strong>Incorreto</strong> (característica).<br>• <strong>D:</strong> <strong>Students use the computers today.</strong> (Os alunos usam os computadores hoje.) — <strong>Incorreto</strong> (ação)."
           },
-          // 5 de Lacuna _______ na pergunta + resposta ao lado
           {
             prompt: "Complete the question according to the answer next to it:\n\"_______ do you go to school?\" — Answer: \"I go to school by bus.\"",
             options: [
@@ -348,7 +346,6 @@
           </div>
         `,
         questions: [
-          // 5 de conjugação correta do verb to be
           {
             prompt: "Choose the correct conjugation of the verb TO BE to complete the sentence:\n\"My mother _______ cooking dinner in the kitchen right now.\"",
             options: [
@@ -404,7 +401,6 @@
             correctIndex: 1,
             explanation: "A alternativa correta é a <strong>B</strong>.<br><br><strong>Explicação:</strong> <strong>The bus</strong> (O ônibus) é uma coisa no singular, equivalendo a <strong>It</strong>. Para <strong>It</strong>, usamos <strong>is</strong>.<br><br><strong>Frase completa:</strong> <strong>Look! The bus is arriving at the station now.</strong> (Olhe! O ônibus está chegando à estação agora.)"
           },
-          // 5 de selecionar a única frase escrita corretamente no present continuous (variando afirmativa, negativa e interrogativa)
           {
             prompt: "Select the ONLY sentence written correctly in the Present Continuous (Affirmative):",
             options: [
@@ -460,7 +456,6 @@
             correctIndex: 0,
             explanation: "A alternativa correta é a <strong>A</strong>.<br><br><strong>Análise das opções:</strong><br>• <strong>A:</strong> <strong>Are they cleaning the classroom now?</strong> (Eles estão limpando a sala de aula agora?) — <strong>CORRETO</strong> (<strong>Are</strong> no início + <strong>they</strong> + <strong>cleaning</strong>).<br>• <strong>B:</strong> <em>Is they...</em> — <strong>Incorreto</strong> (com <strong>they</strong> usa-se <strong>Are</strong>).<br>• <strong>C:</strong> <em>Are they clean...</em> — <strong>Incorreto</strong> (faltou o <strong>-ing</strong>).<br>• <strong>D:</strong> <em>They cleaning...</em> — <strong>Incorreto</strong> (faltou o <strong>Are</strong>)."
           },
-          // 5 de Wh- questions + present continuous -> resposta correta
           {
             prompt: "Read the question and choose the correct answer:\n\"What is Ana doing in the library right now?\"",
             options: [
@@ -917,7 +912,6 @@
           </div>
         `,
         questions: [
-          // 6 questões focadas em estruturas negativas e interrogativas
           {
             prompt: "Choose the ONLY grammatically correct NEGATIVE sentence in the Simple Past:",
             options: [
@@ -984,7 +978,6 @@
             correctIndex: 2,
             explanation: "A alternativa correta é a <strong>C</strong>.<br><br><strong>Explicação:</strong> Com o auxiliar <strong>did</strong> na pergunta, o verbo <strong>buy</strong> (comprar) fica na forma normal, e não no passado <em>bought</em>.<br><br><strong>Frase correta:</strong> <strong>What did she buy at the bookstore?</strong> (O que ela comprou na livraria?)"
           },
-          // 10 questões focadas nas afirmativas: 5 regras dos regulares + 5 principais irregulares
           {
             prompt: "[Regular Verb — Regra Geral] Complete the affirmative sentence:\n\"The volunteers _______ (work) hard to build the new library.\"",
             options: [
@@ -1107,13 +1100,11 @@
         title: 'PROVA 1 — AVALIAÇÃO BILÍNGUE DE INGLÊS',
         subtitle: 'Tema Central: Inequality in Education in Brazil',
         textTitle: 'Inequality in Education in Brazil',
-        // Dois parágrafos A1 CEFR com ~5 linhas cheias cada
         paragraphs: [
           "Education in Brazil is very different for rich and poor students today. In big cities, wealthy families pay for private schools with modern computers, clean classrooms, and fast internet. These students also have extra English classes and many books at home, so they learn easily every day. However, in poor neighborhoods and rural areas, public schools often have old buildings and few materials. Many children do not have a computer or Wi-Fi at home to study after school.",
           "Because of this big gap, poor students face harder challenges than rich students. Sometimes, teenagers leave school early because they need to work and help their families with money. During the last years, many teachers and volunteers worked hard to change this sad reality in Brazil. They donated tablets, created free reading projects, and helped young people enter universities. Quality education is the most important key to build a fairer country for everyone."
         ],
         questions: [
-          // Q1: True or False baseada no texto (6 frases)
           {
             type: 'true_false',
             blockTag: 'Text Comprehension: Inequality',
@@ -1153,7 +1144,6 @@
               }
             ]
           },
-          // Q2: Unscramble the words (botões clicáveis que ocupam lugar e podem ser removidos)
           {
             type: 'unscramble',
             blockTag: 'Question Words & Present Continuous',
@@ -1178,7 +1168,6 @@
               }
             ]
           },
-          // Q3: Dropdown (cortina) com comparativo e superlativo de superioridade (5 itens)
           {
             type: 'dropdown_comp',
             blockTag: 'Comparatives & Superlatives',
@@ -1223,7 +1212,6 @@
               }
             ]
           },
-          // Q4: Drag and drop Adverbs of Manner (6 itens)
           {
             type: 'drag_adverbs',
             blockTag: 'Adverbs of Manner',
@@ -1270,7 +1258,6 @@
               }
             ]
           },
-          // Q5: Matching Simple Past Q&A (5 itens)
           {
             type: 'matching_past',
             blockTag: 'Simple Past & Question Words',
@@ -1312,7 +1299,6 @@
               }
             ]
           },
-          // Q6: Drag/reorder sentences in chronological order (William's last weekend - shuffled)
           {
             type: 'order_story',
             blockTag: 'Simple Past (Narrative Order)',
@@ -1341,13 +1327,11 @@
         title: 'PROVA 2 — AVALIAÇÃO BILÍNGUE DE INGLÊS',
         subtitle: 'Tema Central: Inequality in Education Around the World',
         textTitle: 'Inequality in Education Around the World',
-        // Texto totalmente novo (não é cópia do primeiro), vocabulário A1 CEFR, 2 parágrafos de ~5 linhas cheias
         paragraphs: [
           "Millions of children around the world still cannot go to school every day. In rich countries, almost all boys and girls finish high school and use digital technology in class. They learn science, math, and foreign languages in safe buildings with trained teachers. On the other hand, in many poor nations, wars, long distances, and lack of money stop children from studying. Some students walk for two hours every morning just to reach a small classroom.",
           "Girls often suffer more from educational inequality than boys in several regions. Many poor families keep their daughters at home to clean the house or care for younger brothers. Last year, international organizations opened new community schools and trained local teachers in Africa and Asia. These programs gave free uniforms, healthy meals, and solar lamps to poor students. When every child has access to school, the whole world becomes stronger and more peaceful."
         ],
         questions: [
-          // Q1: True or False baseada no texto (6 frases)
           {
             type: 'true_false',
             blockTag: 'Text Comprehension: Inequality',
@@ -1387,7 +1371,6 @@
               }
             ]
           },
-          // Q2: Unscramble the words (pessoas, verbos e situações diferentes)
           {
             type: 'unscramble',
             blockTag: 'Question Words & Present Continuous',
@@ -1412,7 +1395,6 @@
               }
             ]
           },
-          // Q3: Dropdown Comparatives vs Superlatives (5 itens diferentes)
           {
             type: 'dropdown_comp',
             blockTag: 'Comparatives & Superlatives',
@@ -1457,7 +1439,6 @@
               }
             ]
           },
-          // Q4: Drag & Drop Adverbs of Manner (6 itens diferentes)
           {
             type: 'drag_adverbs',
             blockTag: 'Adverbs of Manner',
@@ -1504,7 +1485,6 @@
               }
             ]
           },
-          // Q5: Matching Simple Past Q&A (pessoas, verbos e respostas diferentes)
           {
             type: 'matching_past',
             blockTag: 'Simple Past & Question Words',
@@ -1546,7 +1526,6 @@
               }
             ]
           },
-          // Q6: Order the story (William's last weekend - história e sequência diferentes, embaralhada)
           {
             type: 'order_story',
             blockTag: 'Simple Past (Narrative Order)',
@@ -1574,11 +1553,129 @@
     };
 
     // =========================================================================
+    // 2.5. SISTEMA DE EMBARALHAMENTO IMPREVISÍVEL (ANTI-PADRÃO)
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildRandomizedPracticeQuestions(rawQuestions) {
+      const letters = ['A', 'B', 'C', 'D'];
+      let lastCorrect = -1;
+      let streak = 0;
+
+      return rawQuestions.map(q => {
+        const n = q.options.length;
+        let indices = Array.from({ length: n }, (_, i) => i);
+        let newCorrectIdx = 0;
+        let attempts = 0;
+
+        // Garante aleatoriedade real e evita repetir a mesma letra mais de 2 vezes seguidas
+        do {
+          indices = shuffleArray(indices);
+          newCorrectIdx = indices.indexOf(q.correctIndex);
+          attempts++;
+        } while (newCorrectIdx === lastCorrect && streak >= 2 && attempts < 25);
+
+        if (newCorrectIdx === lastCorrect) {
+          streak++;
+        } else {
+          lastCorrect = newCorrectIdx;
+          streak = 1;
+        }
+
+        const newOptions = indices.map(oldIdx => q.options[oldIdx]);
+        const newCorrectLetter = letters[newCorrectIdx];
+
+        // Atualiza a letra correta e a listagem A, B, C, D na explicação
+        let updatedExplanation = q.explanation.replace(
+          /A alternativa correta é a <strong>[A-D]<\/strong>\./,
+          `A alternativa correta é a <strong>${newCorrectLetter}</strong>.`
+        );
+
+        const optionAnalysisRegex = /(• <strong>[A-D]:<\/strong>[\s\S]*?)(?=<br>• <strong>[A-D]:<\/strong>|$)/g;
+        const matches = updatedExplanation.match(optionAnalysisRegex);
+
+        if (matches && matches.length === n) {
+          const oldAnalysisMap = {};
+          matches.forEach(chunk => {
+            const m = chunk.match(/• <strong>([A-D]):<\/strong>([\s\S]*)/);
+            if (m) {
+              const oldLetterIdx = letters.indexOf(m[1]);
+              oldAnalysisMap[oldLetterIdx] = m[2];
+            }
+          });
+
+          if (Object.keys(oldAnalysisMap).length === n) {
+            const firstMatchIndex = updatedExplanation.indexOf(matches[0]);
+            const headerPart = updatedExplanation.slice(0, firstMatchIndex);
+            const rebuiltList = indices.map((oldIdx, newPos) => {
+              return `• <strong>${letters[newPos]}:</strong>${oldAnalysisMap[oldIdx]}`;
+            }).join('<br>');
+            updatedExplanation = headerPart + rebuiltList;
+          }
+        }
+
+        return {
+          prompt: q.prompt,
+          options: newOptions,
+          correctIndex: newCorrectIdx,
+          explanation: updatedExplanation
+        };
+      });
+    }
+
+    function randomizeExamData(rawExam) {
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      const cloned = JSON.parse(JSON.stringify(rawExam));
+
+      cloned.questions.forEach(q => {
+        if (q.type === 'dropdown_comp') {
+          q.items.forEach(item => {
+            item.options = shuffleArray(item.options);
+          });
+        } else if (q.type === 'matching_past') {
+          const shuffledPool = shuffleArray(q.answersPool);
+          const oldToNewId = {};
+
+          shuffledPool.forEach((entry, idx) => {
+            const newId = letters[idx];
+            oldToNewId[entry.id] = newId;
+            entry.id = newId;
+          });
+
+          q.answersPool = shuffledPool;
+          q.items.forEach(item => {
+            const newId = oldToNewId[item.correctId];
+            item.correctId = newId;
+          });
+        } else if (q.type === 'order_story') {
+          let shuffled = shuffleArray(q.correctOrder);
+          let tries = 0;
+          while (shuffled.every((s, i) => s === q.correctOrder[i]) && tries < 10) {
+            shuffled = shuffleArray(q.correctOrder);
+            tries++;
+          }
+          q.initialShuffled = shuffled;
+        }
+      });
+
+      return cloned;
+    }
+
+    // =========================================================================
     // 3. CONTROLE DE ESTADO DA APLICAÇÃO
     // =========================================================================
     let currentMode = 'menu'; // 'menu' | 'practice' | 'exam'
     let activeBlockIndex = null;
+    let activePracticeQuestions = [];
     let activeExamKey = null;
+    let activeExamObj = null;
     let currentQuestionIndex = 0;
 
     // Estado para Blocos de Fixação
@@ -1596,7 +1693,9 @@
     function goToMenu() {
       currentMode = 'menu';
       activeBlockIndex = null;
+      activePracticeQuestions = [];
       activeExamKey = null;
+      activeExamObj = null;
       renderMainMenu();
     }
 
@@ -1624,7 +1723,6 @@
           <div class="space-y-2.5">
       `;
 
-      // Cortinas dos 5 Blocos de Conteúdo
       studyBlocks.forEach((block, idx) => {
         html += `
           <div class="border-2 border-slate-600/90 rounded-2xl bg-slate-900/75 overflow-hidden shadow-md transition-all">
@@ -1653,7 +1751,6 @@
         `;
       });
 
-      // Última Cortina: PROVAS
       html += `
           <div class="border-2 border-amber-400/80 rounded-2xl bg-slate-900/85 overflow-hidden shadow-lg transition-all mt-4">
             <button
@@ -1713,11 +1810,12 @@
     }
 
     // =========================================================================
-    // 5. MODO EXERCÍCIO DE FIXAÇÃO (SEM NOTA DE 0 A 10, FOCO EM TREINO)
+    // 5. MODO EXERCÍCIO DE FIXAÇÃO (ALTERNATIVAS RANDOMIZADAS A CADA INÍCIO)
     // =========================================================================
     function startPracticeBlock(blockIdx) {
       currentMode = 'practice';
       activeBlockIndex = blockIdx;
+      activePracticeQuestions = buildRandomizedPracticeQuestions(studyBlocks[blockIdx].questions);
       currentQuestionIndex = 0;
       practiceAnswers = {};
       practiceChecked = {};
@@ -1732,8 +1830,7 @@
       navMenu.innerHTML = '';
 
       if (currentMode === 'practice') {
-        const block = studyBlocks[activeBlockIndex];
-        block.questions.forEach((q, idx) => {
+        activePracticeQuestions.forEach((q, idx) => {
           const btn = document.createElement('button');
           btn.textContent = idx + 1;
           let cls = "w-7 h-7 rounded-lg text-xs font-bold transition flex items-center justify-center border shrink-0 ";
@@ -1758,7 +1855,7 @@
           navMenu.appendChild(btn);
         });
       } else if (currentMode === 'exam') {
-        const exam = examsData[activeExamKey];
+        const exam = activeExamObj;
         exam.questions.forEach((q, idx) => {
           const btn = document.createElement('button');
           btn.textContent = `Q${idx + 1}`;
@@ -1767,7 +1864,7 @@
           if (idx === currentQuestionIndex) {
             cls += "bg-amber-600 text-white border-white ring-2 ring-amber-300";
           } else if (examChecked[idx]) {
-            const scoreInfo = evaluateExamQuestion(activeExamKey, idx);
+            const scoreInfo = evaluateExamQuestion(idx);
             if (scoreInfo.earned === scoreInfo.max) {
               cls += "bg-emerald-900/80 text-emerald-300 border-emerald-500";
             } else if (scoreInfo.earned > 0) {
@@ -1792,7 +1889,7 @@
 
     function renderPracticeQuestion() {
       const block = studyBlocks[activeBlockIndex];
-      const q = block.questions[currentQuestionIndex];
+      const q = activePracticeQuestions[currentQuestionIndex];
       const isChecked = practiceChecked[currentQuestionIndex] || false;
       const selected = practiceAnswers[currentQuestionIndex];
       const optionLabels = ['A', 'B', 'C', 'D'];
@@ -1803,7 +1900,7 @@
           <div class="flex items-center justify-between border-b border-slate-700 pb-2">
             <div>
               <span class="text-[10px] font-extrabold uppercase text-sky-400 tracking-wider">${block.badge} • ${block.title}</span>
-              <h2 class="text-sm sm:text-base font-bold text-white">Exercício ${currentQuestionIndex + 1} de ${block.questions.length}</h2>
+              <h2 class="text-sm sm:text-base font-bold text-white">Exercício ${currentQuestionIndex + 1} de ${activePracticeQuestions.length}</h2>
             </div>
             <span class="text-[11px] font-semibold bg-slate-800 text-sky-300 border border-slate-600 px-2.5 py-0.5 rounded-full">Fixação</span>
           </div>
@@ -1886,7 +1983,7 @@
             Check
           </button>
 
-          ${currentQuestionIndex < block.questions.length - 1 ? `
+          ${currentQuestionIndex < activePracticeQuestions.length - 1 ? `
             <button
               onclick="nextPractice()"
               class="bg-slate-700 hover:bg-slate-600 text-white border border-slate-500 font-bold py-2 px-4 rounded-full text-xs transition shadow">
@@ -1929,8 +2026,7 @@
     }
 
     function nextPractice() {
-      const block = studyBlocks[activeBlockIndex];
-      if (currentQuestionIndex < block.questions.length - 1) {
+      if (currentQuestionIndex < activePracticeQuestions.length - 1) {
         currentQuestionIndex++;
         renderNavBar();
         renderPracticeQuestion();
@@ -1949,7 +2045,7 @@
           </p>
           <div class="flex flex-col sm:flex-row justify-center gap-2.5 pt-2">
             <button onclick="startPracticeBlock(${activeBlockIndex})" class="bg-slate-700 hover:bg-slate-600 text-white border border-slate-500 font-bold py-2 px-5 rounded-full text-xs transition">
-              🔄 Praticar Novamente
+              🔄 Praticar Novamente (Nova Ordem)
             </button>
             <button onclick="goToMenu()" class="bg-gradient-to-r from-sky-500 to-sky-700 hover:from-sky-600 hover:to-sky-800 text-white border-2 border-white font-bold py-2 px-5 rounded-full text-xs transition">
               🏠 Voltar às Cortinas de Estudo
@@ -1965,17 +2061,18 @@
     function startExam(examKey) {
       currentMode = 'exam';
       activeExamKey = examKey;
+      activeExamObj = randomizeExamData(examsData[examKey]);
       currentQuestionIndex = 0;
       examChecked = {};
 
-      const exam = examsData[examKey];
+      const exam = activeExamObj;
       examState = {
-        0: {}, // Q1 true/false: { itemIdx: true/false }
-        1: exam.questions[1].items.map(() => []), // Q2 unscramble: array of selected words per sentence
-        2: {}, // Q3 dropdowns: { itemIdx: selectedString }
-        3: {}, // Q4 drag adverbs: { itemIdx: wordString }
-        4: {}, // Q5 matching: { itemIdx: answerId }
-        5: [...exam.questions[5].initialShuffled] // Q6 story order
+        0: {},
+        1: exam.questions[1].items.map(() => []),
+        2: {},
+        3: {},
+        4: {},
+        5: [...exam.questions[5].initialShuffled]
       };
 
       document.getElementById('top-nav-bar').classList.remove('hidden');
@@ -1984,14 +2081,13 @@
     }
 
     function renderExamQuestion() {
-      const exam = examsData[activeExamKey];
+      const exam = activeExamObj;
       const q = exam.questions[currentQuestionIndex];
       const isChecked = examChecked[currentQuestionIndex] || false;
       const appContent = document.getElementById('app-content');
 
       let html = `
         <div class="space-y-3.5">
-          <!-- Cabeçalho da Prova -->
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-2">
             <div>
               <span class="text-[10px] font-extrabold uppercase text-amber-400 tracking-wider">${exam.title}</span>
@@ -2001,7 +2097,6 @@
           </div>
       `;
 
-      // Exibir o Texto Base na Questão 1 (e botão recolhível nas demais se quiser consultar)
       if (currentQuestionIndex === 0) {
         html += `
           <div class="bg-slate-950/85 border-2 border-sky-500/60 p-3.5 sm:p-4 rounded-xl space-y-2.5 shadow-inner">
@@ -2013,14 +2108,12 @@
         `;
       }
 
-      // Enunciado da Questão
       html += `
         <p class="text-xs sm:text-sm font-bold text-white bg-slate-900/75 border-l-4 border-amber-400 p-2.5 sm:p-3 rounded-r-xl">
           ${q.instruction}
         </p>
       `;
 
-      // Renderização específica por tipo de questão
       if (q.type === 'true_false') {
         html += renderExamQ1TrueFalse(q, isChecked);
       } else if (q.type === 'unscramble') {
@@ -2035,7 +2128,6 @@
         html += renderExamQ6OrderStory(q, isChecked);
       }
 
-      // Botões Previous, Check e Next
       html += `
         <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-700 mt-4">
           <button
@@ -2072,7 +2164,6 @@
       appContent.scrollTop = 0;
     }
 
-    // --- Q1: True or False (6 itens) ---
     function renderExamQ1TrueFalse(q, isChecked) {
       const state = examState[0];
       let html = `<div class="space-y-2.5">`;
@@ -2122,7 +2213,6 @@
       renderExamQuestion();
     }
 
-    // --- Q2: Unscramble the words (botões clicáveis removíveis) ---
     function renderExamQ2Unscramble(q, isChecked) {
       const state = examState[1];
       let html = `<div class="space-y-3.5">`;
@@ -2142,7 +2232,6 @@
           <div class="p-3.5 rounded-xl border ${boxBorder} space-y-2.5">
             <p class="text-xs text-sky-300 font-semibold">${sIdx + 1}. ${item.hint}</p>
 
-            <!-- Área da frase montada (clique na palavra para remover) -->
             <div class="min-h-[42px] p-2 rounded-lg bg-slate-950/90 border border-dashed border-sky-500/60 flex flex-wrap items-center gap-1.5">
               ${chosenIndices.length === 0 ? `<span class="text-[11px] text-slate-500 italic">Clique nas palavras abaixo para montar a frase...</span>` : ''}
               ${chosenIndices.map((wIdx, pos) => `
@@ -2156,7 +2245,6 @@
               `).join('')}
             </div>
 
-            <!-- Banco de palavras embaralhadas -->
             <div class="flex flex-wrap gap-1.5">
               ${item.scrambled.map((word, wIdx) => {
                 const alreadyUsed = chosenIndices.includes(wIdx);
@@ -2198,7 +2286,6 @@
       renderExamQuestion();
     }
 
-    // --- Q3: Dropdown Comparativo vs Superlativo (5 itens) ---
     function renderExamQ3Dropdown(q, isChecked) {
       const state = examState[2];
       let html = `<div class="space-y-2.5">`;
@@ -2242,14 +2329,12 @@
       examState[2][idx] = val;
     }
 
-    // --- Q4: Drag & Drop Adverbs of Manner (6 itens) ---
     function renderExamQ4DragAdverbs(q, isChecked) {
       const state = examState[3];
       const usedWords = Object.values(state).filter(Boolean);
 
       let html = `
         <div class="space-y-3">
-          <!-- Banco de Advérbios Arrastáveis -->
           <div class="bg-slate-950/85 border border-sky-500/60 p-3 rounded-xl">
             <p class="text-[11px] font-bold text-sky-300 uppercase mb-2">Banco de Advérbios (Arraste para a frase ou clique na palavra colocada para remover):</p>
             <div class="flex flex-wrap gap-2">
@@ -2338,7 +2423,6 @@
       }
     }
 
-    // --- Q5: Matching Simple Past Q&A (5 itens) ---
     function renderExamQ5Matching(q, isChecked) {
       const state = examState[4];
       let html = `
@@ -2391,7 +2475,6 @@
       examState[4][idx] = val;
     }
 
-    // --- Q6: Order Story (William's last weekend - drag or move up/down) ---
     function renderExamQ6OrderStory(q, isChecked) {
       const currentList = examState[5];
       let html = `<div class="space-y-2">`;
@@ -2486,7 +2569,7 @@
     }
 
     function nextExamQ() {
-      const exam = examsData[activeExamKey];
+      const exam = activeExamObj;
       if (currentQuestionIndex < exam.questions.length - 1) {
         currentQuestionIndex++;
         renderNavBar();
@@ -2494,40 +2577,40 @@
       }
     }
 
-    function evaluateExamQuestion(examKey, qIdx) {
-      const exam = examsData[examKey];
+    function evaluateExamQuestion(qIdx) {
+      const exam = activeExamObj;
       const q = exam.questions[qIdx];
       let earned = 0;
       let max = 0;
 
       if (q.type === 'true_false') {
-        max = q.items.length; // 6
+        max = q.items.length;
         q.items.forEach((item, i) => {
           if (examState[0][i] === item.correct) earned++;
         });
       } else if (q.type === 'unscramble') {
-        max = q.items.length; // 3
+        max = q.items.length;
         q.items.forEach((item, i) => {
           const formed = (examState[1][i] || []).map(wIdx => item.scrambled[wIdx]).join(' ');
           if (formed === item.words.join(' ')) earned++;
         });
       } else if (q.type === 'dropdown_comp') {
-        max = q.items.length; // 5
+        max = q.items.length;
         q.items.forEach((item, i) => {
           if (examState[2][i] === item.correct) earned++;
         });
       } else if (q.type === 'drag_adverbs') {
-        max = q.items.length; // 6
+        max = q.items.length;
         q.items.forEach((item, i) => {
           if (examState[3][i] === item.correct) earned++;
         });
       } else if (q.type === 'matching_past') {
-        max = q.items.length; // 5
+        max = q.items.length;
         q.items.forEach((item, i) => {
           if (examState[4][i] === item.correctId) earned++;
         });
       } else if (q.type === 'order_story') {
-        max = q.correctOrder.length; // 5
+        max = q.correctOrder.length;
         q.correctOrder.forEach((sent, i) => {
           if (examState[5][i] === sent) earned++;
         });
@@ -2537,7 +2620,7 @@
     }
 
     function finishExamAndShowReport() {
-      const exam = examsData[activeExamKey];
+      const exam = activeExamObj;
       let totalEarned = 0;
       let totalMax = 0;
 
@@ -2545,7 +2628,7 @@
       const questionBreakdown = [];
 
       exam.questions.forEach((q, idx) => {
-        const res = evaluateExamQuestion(activeExamKey, idx);
+        const res = evaluateExamQuestion(idx);
         totalEarned += res.earned;
         totalMax += res.max;
         questionBreakdown.push(res);
@@ -2562,7 +2645,6 @@
       const pctError = ((totalErrors / totalMax) * 100).toFixed(1);
       const finalGrade = ((totalEarned / totalMax) * 10).toFixed(1);
 
-      // Identifica blocos com quantidade significativa de erros (acerto < 70%)
       const blocksToReview = [];
       Object.entries(blockStats).forEach(([tag, st]) => {
         const acc = (st.earned / st.max) * 100;
@@ -2579,14 +2661,12 @@
             <h2 class="text-base sm:text-lg font-bold text-white mt-0.5">${exam.title}</h2>
           </div>
 
-          <!-- Nota Final de 0 a 10 -->
           <div class="bg-slate-900/95 text-white rounded-2xl p-4 shadow-xl border-2 border-amber-400 flex flex-col items-center justify-center">
             <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Nota Final da Prova</span>
             <div class="text-4xl sm:text-5xl font-black text-amber-400 my-1">${finalGrade} <span class="text-base text-slate-400 font-normal">/ 10.0</span></div>
             <p class="text-xs text-slate-300">Total de Itens Avaliados: <strong>${totalMax}</strong></p>
           </div>
 
-          <!-- Acertos e Erros Gerais -->
           <div class="grid grid-cols-2 gap-3 max-w-md mx-auto">
             <div class="bg-emerald-950/75 border-2 border-emerald-500 p-3 rounded-xl">
               <span class="text-xl font-black text-emerald-400">${totalEarned} / ${totalMax}</span>
@@ -2598,7 +2678,6 @@
             </div>
           </div>
 
-          <!-- Recomendação de Revisão (se houver erros significativos) -->
           ${blocksToReview.length > 0 ? `
             <div class="text-left bg-red-950/60 border-2 border-red-400 rounded-2xl p-3.5 space-y-1.5">
               <h3 class="text-xs sm:text-sm font-bold text-red-300 uppercase flex items-center gap-1.5">
@@ -2617,7 +2696,6 @@
             </div>
           `}
 
-          <!-- Desempenho Detalhado por Bloco / Conteúdo -->
           <div class="text-left border-t border-slate-700 pt-3 space-y-2">
             <h3 class="font-bold text-xs sm:text-sm text-white uppercase border-b border-slate-700 pb-1">
               Desempenho por Bloco de Conteúdo
@@ -2638,10 +2716,9 @@
             }).join('')}
           </div>
 
-          <!-- Botões Finais -->
           <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-3 border-t border-slate-700">
             <button onclick="startExam('${activeExamKey}')" class="w-full sm:w-auto bg-gradient-to-r from-amber-500 to-amber-700 hover:from-amber-600 hover:to-amber-800 text-white border-2 border-white font-bold py-2 px-5 rounded-full text-xs transition shadow">
-              🔄 Refazer Esta Prova
+              🔄 Refazer Esta Prova (Nova Ordem)
             </button>
             <button onclick="goToMenu()" class="w-full sm:w-auto bg-slate-700 hover:bg-slate-600 text-white border border-slate-500 font-bold py-2 px-5 rounded-full text-xs transition shadow">
               🏠 Voltar ao Menu Principal
